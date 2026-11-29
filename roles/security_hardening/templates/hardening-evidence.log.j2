@@ -1,0 +1,56 @@
+ALMALINUX SECURITY BASELINE VALIDATION
+Host: {{ inventory_hostname }}
+Result: PASS (all validation assertions completed)
+
+Automatic security updates:
+  timer enabled: {{ hardening_validation_updates_enabled.stdout }}
+  timer active: {{ hardening_validation_updates_active.stdout }}
+  policy:
+{{ hardening_validation_update_policy.stdout | indent(4, true) }}
+
+Firewall:
+  zone: {{ hardening_firewall_zone }}
+  runtime services: {{ hardening_validation_runtime_services.stdout | default('(none)', true) }}
+  permanent services: {{ hardening_validation_permanent_services.stdout | default('(none)', true) }}
+  runtime ports: {{ hardening_validation_runtime_ports.stdout | default('(none)', true) }}
+  permanent ports: {{ hardening_validation_permanent_ports.stdout | default('(none)', true) }}
+
+SSH:
+  configuration syntax: PASS
+  root login: disabled
+  password authentication: disabled
+  banner: /etc/issue.net
+
+Sensitive file permissions:
+{% for result in hardening_validation_sensitive_files.results %}
+  {{ result.item.path }}: {{ result.stat.pw_name }}:{{ result.stat.gr_name }} {{ result.stat.mode }} (PASS)
+{% endfor %}
+
+Non-system user home directories:
+{% for result in hardening_validation_home_directories.results if result.stat is defined %}
+  {{ result.item.value[4] }}: mode {{ result.stat.mode }} (PASS)
+{% endfor %}
+
+Active sysctl values:
+{% for result in hardening_validation_sysctl_values.results if result.rc is defined %}
+  {{ result.item.name }}={{ result.stdout | trim }}
+{% endfor %}
+
+SELinux:
+  mode: {{ hardening_validation_selinux.stdout }}
+
+Audit:
+  auditd service: {{ hardening_validation_auditd.stdout }}
+  kernel auditing: enabled
+  loaded rules:
+{{ hardening_validation_audit_rules.stdout | indent(4, true) }}
+
+Persistent logging:
+  journald: {{ hardening_validation_journald.stdout }}
+  rsyslog: {{ hardening_validation_rsyslog.stdout }}
+  logrotate timer: {{ hardening_validation_logrotate.stdout }}
+  journal storage: /var/log/journal
+
+Login warning banners:
+  local: /etc/issue (PASS)
+  remote: /etc/issue.net (PASS)

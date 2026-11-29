@@ -1,0 +1,703 @@
+---
+- name: Read local accounts for standalone validation
+  ansible.builtin.getent:
+    database: passwd
+    service: files
+
+- name: Assert the configured SSH administrator exists locally
+  ansible.builtin.assert:
+    that: hardening_ssh_user in ansible_facts.getent_passwd
+    fail_msg: "SSH administrator {{ hardening_ssh_user }} was not found in the local passwd database."
+
+- name: Calculate approved firewall services for standalone validation
+  ansible.builtin.set_fact:
+    hardening_firewall_allowed_services: >-
+      {{ (hardening_required_services + (['http', 'https'] if hardening_is_web_server else [])) | unique | list }}
+
+- name: Check whether automatic security updates are enabled
+  ansible.builtin.command:
+    argv:
+      - systemctl
+      - is-enabled
+      - dnf-automatic.timer
+  register: hardening_validation_updates_enabled
+  changed_when: false
+  failed_when: false
+
+- name: Check whether the automatic update timer is active
+  ansible.builtin.command:
+    argv:
+      - systemctl
+      - is-active
+      - dnf-automatic.timer
+  register: hardening_validation_updates_active
+  changed_when: false
+  failed_when: false
+
+- name: Check automatic update policy
+  ansible.builtin.command:
+    argv:
+      - grep
+      - -E
+      - '^(upgrade_type[[:space:]]*=[[:space:]]*security|apply_updates[[:space:]]*=[[:space:]]*yes)$'
+      - /etc/dnf/automatic.conf
+  register: hardening_validation_update_policy
+  changed_when: false
+  failed_when: false
+
+- name: Assert automatic security updates are enabled
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_updates_enabled.stdout == "enabled"
+      - hardening_validation_updates_active.stdout == "active"
+      - hardening_validation_update_policy.rc == 0
+      - "'upgrade_type = security' in hardening_validation_update_policy.stdout"
+      - "'apply_updates = yes' in hardening_validation_update_policy.stdout"
+    fail_msg: "Automatic security updates must be enabled, active, and restricted to security fixes."
+
+- name: Check whether firewalld is active
+  ansible.builtin.command:
+    argv:
+      - systemctl
+      - is-active
+      - firewalld
+  register: hardening_validation_firewalld
+  changed_when: false
+  failed_when: false
+
+- name: Check whether firewalld is enabled
+  ansible.builtin.command:
+    argv:
+      - systemctl
+      - is-enabled
+      - firewalld
+  register: hardening_validation_firewalld_enabled
+  changed_when: false
+  failed_when: false
+
+- name: Assert firewalld is active
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_firewalld.stdout == "active"
+      - hardening_validation_firewalld_enabled.stdout == "enabled"
+    fail_msg: "firewalld must be enabled and active."
+
+- name: Read runtime firewall services for validation
+  ansible.builtin.command:
+    argv:
+      - firewall-cmd
+      - "--zone={{ hardening_firewall_zone }}"
+      - --list-services
+  register: hardening_validation_runtime_services
+  changed_when: false
+  failed_when: false
+
+- name: Read permanent firewall services for validation
+  ansible.builtin.command:
+    argv:
+      - firewall-cmd
+      - --permanent
+      - "--zone={{ hardening_firewall_zone }}"
+      - --list-services
+  register: hardening_validation_permanent_services
+  changed_when: false
+  failed_when: false
+
+- name: Read runtime firewall ports for validation
+  ansible.builtin.command:
+    argv:
+      - firewall-cmd
+      - "--zone={{ hardening_firewall_zone }}"
+      - --list-ports
+  register: hardening_validation_runtime_ports
+  changed_when: false
+  failed_when: false
+
+- name: Read permanent firewall ports for validation
+  ansible.builtin.command:
+    argv:
+      - firewall-cmd
+      - --permanent
+      - "--zone={{ hardening_firewall_zone }}"
+      - --list-ports
+  register: hardening_validation_permanent_ports
+  changed_when: false
+  failed_when: false
+
+- name: Read runtime firewall rich rules for validation
+  ansible.builtin.command:
+    argv:
+      - firewall-cmd
+      - "--zone={{ hardening_firewall_zone }}"
+      - --list-rich-rules
+  register: hardening_validation_runtime_rich_rules
+  changed_when: false
+  failed_when: false
+
+- name: Read permanent firewall rich rules for validation
+  ansible.builtin.command:
+    argv:
+      - firewall-cmd
+      - --permanent
+      - "--zone={{ hardening_firewall_zone }}"
+      - --list-rich-rules
+  register: hardening_validation_permanent_rich_rules
+  changed_when: false
+  failed_when: false
+
+- name: Read runtime firewall zone target
+  ansible.builtin.command:
+    argv:
+      - firewall-cmd
+      - "--zone={{ hardening_firewall_zone }}"
+      - --list-all
+  register: hardening_validation_runtime_firewall_target
+  changed_when: false
+  failed_when: false
+
+- name: Read permanent firewall zone target
+  ansible.builtin.command:
+    argv:
+      - firewall-cmd
+      - --permanent
+      - "--zone={{ hardening_firewall_zone }}"
+      - --get-target
+  register: hardening_validation_permanent_firewall_target
+  changed_when: false
+  failed_when: false
+
+- name: Read runtime interfaces assigned to the firewall zone
+  ansible.builtin.command:
+    argv:
+      - firewall-cmd
+      - "--zone={{ hardening_firewall_zone }}"
+      - --list-interfaces
+  register: hardening_validation_runtime_firewall_interfaces
+  changed_when: false
+  failed_when: false
+
+- name: Read permanent interfaces assigned to the firewall zone
+  ansible.builtin.command:
+    argv:
+      - firewall-cmd
+      - --permanent
+      - "--zone={{ hardening_firewall_zone }}"
+      - --list-interfaces
+  register: hardening_validation_permanent_firewall_interfaces
+  changed_when: false
+  failed_when: false
+
+- name: Read runtime source assignments for the firewall zone
+  ansible.builtin.command:
+    argv:
+      - firewall-cmd
+      - "--zone={{ hardening_firewall_zone }}"
+      - --list-sources
+  register: hardening_validation_runtime_firewall_sources
+  changed_when: false
+  failed_when: false
+
+- name: Read permanent source assignments for the firewall zone
+  ansible.builtin.command:
+    argv:
+      - firewall-cmd
+      - --permanent
+      - "--zone={{ hardening_firewall_zone }}"
+      - --list-sources
+  register: hardening_validation_permanent_firewall_sources
+  changed_when: false
+  failed_when: false
+
+- name: Assert runtime firewall services match the approved list
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_runtime_services.rc == 0
+      - (hardening_validation_runtime_services.stdout.split() | difference(hardening_firewall_allowed_services) | length) == 0
+      - (hardening_firewall_allowed_services | difference(hardening_validation_runtime_services.stdout.split()) | length) == 0
+    fail_msg: "Runtime firewall services must exactly match the approved list {{ hardening_firewall_allowed_services }}."
+
+- name: Assert permanent firewall services match the approved list
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_permanent_services.rc == 0
+      - (hardening_validation_permanent_services.stdout.split() | difference(hardening_firewall_allowed_services) | length) == 0
+      - (hardening_firewall_allowed_services | difference(hardening_validation_permanent_services.stdout.split()) | length) == 0
+    fail_msg: "Permanent firewall services must exactly match the approved list {{ hardening_firewall_allowed_services }}."
+
+- name: Assert runtime firewall ports match the approved list
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_runtime_ports.rc == 0
+      - (hardening_validation_runtime_ports.stdout.split() | difference(hardening_required_ports) | length) == 0
+      - (hardening_required_ports | difference(hardening_validation_runtime_ports.stdout.split()) | length) == 0
+    fail_msg: "Runtime firewall ports must exactly match the approved list {{ hardening_required_ports }}."
+
+- name: Assert permanent firewall ports match the approved list
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_permanent_ports.rc == 0
+      - (hardening_validation_permanent_ports.stdout.split() | difference(hardening_required_ports) | length) == 0
+      - (hardening_required_ports | difference(hardening_validation_permanent_ports.stdout.split()) | length) == 0
+    fail_msg: "Permanent firewall ports must exactly match the approved list {{ hardening_required_ports }}."
+
+- name: Assert firewall permits SSH only from the management network
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_runtime_rich_rules.rc == 0
+      - hardening_validation_permanent_rich_rules.rc == 0
+      - hardening_validation_runtime_rich_rules.stdout_lines == [expected_ssh_management_rule]
+      - hardening_validation_permanent_rich_rules.stdout_lines == [expected_ssh_management_rule]
+    fail_msg: "Firewall SSH access must be limited to the configured management network, with no extra rich rules."
+  vars:
+    expected_ssh_management_rule: 'rule family="ipv4" source address="{{ hardening_mgmt_network }}" service name="ssh" accept'
+
+- name: Assert runtime firewall zone drops unapproved traffic
+  ansible.builtin.assert:
+    that: "'target: DROP' in hardening_validation_runtime_firewall_target.stdout"
+    fail_msg: >-
+      Runtime target for zone {{ hardening_firewall_zone }} must be DROP;
+      found {{ hardening_validation_runtime_firewall_target.stdout | regex_search('(?m)^\s*target:.*$') | default('no target line') }}.
+
+- name: Assert permanent firewall zone drops unapproved traffic
+  ansible.builtin.assert:
+    that: hardening_validation_permanent_firewall_target.stdout == "DROP"
+    fail_msg: >-
+      Permanent target for zone {{ hardening_firewall_zone }} must be DROP;
+      found {{ hardening_validation_permanent_firewall_target.stdout | default('unavailable') }}.
+
+- name: Assert the expected interface is assigned to the firewall zone
+  ansible.builtin.assert:
+    that:
+      - hardening_firewall_interface in hardening_validation_runtime_firewall_interfaces.stdout.split()
+      - hardening_firewall_interface in hardening_validation_permanent_firewall_interfaces.stdout.split()
+    fail_msg: >-
+      Interface {{ hardening_firewall_interface }} must be assigned to zone
+      {{ hardening_firewall_zone }} at runtime and permanently.
+
+- name: Assert the firewall zone has no source-based assignments
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_runtime_firewall_sources.stdout | trim == ""
+      - hardening_validation_permanent_firewall_sources.stdout | trim == ""
+    fail_msg: "Zone {{ hardening_firewall_zone }} must not have additional source-based assignments."
+- name: Validate the effective SSH configuration syntax
+  ansible.builtin.command:
+    argv:
+      - sshd
+      - -t
+  register: hardening_validation_sshd_syntax
+  changed_when: false
+  failed_when: false
+
+- name: Assert SSH configuration passes validation
+  ansible.builtin.assert:
+    that: hardening_validation_sshd_syntax.rc == 0
+    fail_msg: "sshd -t failed; correct the SSH configuration before using this host."
+
+- name: Read effective SSH security settings
+  ansible.builtin.command:
+    argv:
+      - sshd
+      - -T
+  register: hardening_validation_sshd_effective
+  changed_when: false
+  failed_when: false
+
+- name: Assert root SSH login is disabled
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_sshd_effective.rc == 0
+      - "'permitrootlogin no' in (hardening_validation_sshd_effective.stdout | lower)"
+    fail_msg: "Effective SSH configuration must set PermitRootLogin no."
+
+- name: Assert SSH password authentication is disabled
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_sshd_effective.rc == 0
+      - "'passwordauthentication no' in (hardening_validation_sshd_effective.stdout | lower)"
+    fail_msg: "Effective SSH configuration must set PasswordAuthentication no."
+
+- name: Assert remaining SSH access protections are active
+  ansible.builtin.assert:
+    that:
+      - "'permitemptypasswords no' in (hardening_validation_sshd_effective.stdout | lower)"
+      - "'maxauthtries 3' in (hardening_validation_sshd_effective.stdout | lower)"
+      - "'clientaliveinterval 300' in (hardening_validation_sshd_effective.stdout | lower)"
+      - "'clientalivecountmax 0' in (hardening_validation_sshd_effective.stdout | lower)"
+      - "'x11forwarding no' in (hardening_validation_sshd_effective.stdout | lower)"
+      - "'allowtcpforwarding no' in (hardening_validation_sshd_effective.stdout | lower)"
+      - "('allowusers ' ~ (hardening_ssh_allow_users | string | lower)) in (hardening_validation_sshd_effective.stdout | lower)"
+    fail_msg: "Effective SSH configuration must enforce the required account, forwarding, and session restrictions."
+
+- name: Inspect sensitive file ownership and permissions
+  ansible.builtin.stat:
+    path: "{{ item.path }}"
+  loop:
+    - { path: /etc/passwd, owner: root, group: root, mode: "0644" }
+    - { path: /etc/group, owner: root, group: root, mode: "0644" }
+    - { path: /etc/shadow, owner: root, group: root, mode: "0000" }
+    - { path: /etc/gshadow, owner: root, group: root, mode: "0000" }
+    - { path: /etc/ssh/sshd_config, owner: root, group: root, mode: "0600" }
+    - path: "{{ ansible_facts.getent_passwd[hardening_ssh_user][4] }}/.ssh"
+      owner: "{{ hardening_ssh_user }}"
+      group: "{{ hardening_ssh_user }}"
+      mode: "0700"
+    - path: "{{ ansible_facts.getent_passwd[hardening_ssh_user][4] }}/.ssh/authorized_keys"
+      owner: "{{ hardening_ssh_user }}"
+      group: "{{ hardening_ssh_user }}"
+      mode: "0600"
+  register: hardening_validation_sensitive_files
+
+- name: Assert sensitive files have the required ownership and permissions
+  ansible.builtin.assert:
+    that:
+      - item.stat.exists
+      - item.stat.pw_name == item.item.owner
+      - item.stat.gr_name == item.item.group
+      - item.stat.mode == item.item.mode
+    fail_msg: "{{ item.item.path }} must be owned by {{ item.item.owner }}:{{ item.item.group }} with mode {{ item.item.mode }}."
+  loop: "{{ hardening_validation_sensitive_files.results }}"
+
+- name: Inspect non-system user home directory permissions
+  ansible.builtin.stat:
+    path: "{{ item.value[4] }}"
+  loop: "{{ ansible_facts.getent_passwd | dict2items }}"
+  when:
+    - item.value[1] | int >= 1000
+    - item.value[1] | int < 60000
+    - item.value[4] is match("^/")
+    - item.value[4] != "/"
+    - item.value[5] not in ["/sbin/nologin", "/usr/sbin/nologin", "/bin/false"]
+  register: hardening_validation_home_directories
+
+- name: Assert non-system user home directories are not world-readable
+  ansible.builtin.assert:
+    that:
+      - item.stat.exists
+      - (item.stat.mode | default("0777"))[-1] | int < 4
+    fail_msg: "Home directory {{ item.item.value[4] }} for {{ item.item.key }} is missing or world-readable."
+  loop: "{{ hardening_validation_home_directories.results | rejectattr('skipped', 'defined') | list }}"
+
+- name: Read active sysctl values
+  ansible.builtin.command:
+    argv:
+      - sysctl
+      - -n
+      - "{{ item.name }}"
+  loop:
+    - { name: net.ipv4.ip_forward, value: "0" }
+    - { name: net.ipv4.conf.all.accept_redirects, value: "0" }
+    - { name: net.ipv4.conf.default.accept_redirects, value: "0" }
+    - { name: net.ipv4.conf.all.send_redirects, value: "0" }
+    - { name: net.ipv4.conf.default.send_redirects, value: "0" }
+    - { name: net.ipv4.conf.all.accept_source_route, value: "0" }
+    - { name: net.ipv4.conf.default.accept_source_route, value: "0" }
+    - { name: net.ipv4.conf.all.log_martians, value: "1" }
+    - { name: net.ipv4.conf.default.log_martians, value: "1" }
+    - { name: net.ipv4.conf.all.rp_filter, value: "1" }
+    - { name: net.ipv4.conf.default.rp_filter, value: "1" }
+    - { name: net.ipv4.tcp_syncookies, value: "1" }
+    - { name: kernel.randomize_va_space, value: "2" }
+    - { name: kernel.dmesg_restrict, value: "1" }
+  when: not (hardening_is_router | bool) or item.name != "net.ipv4.ip_forward"
+  register: hardening_validation_sysctl_values
+  changed_when: false
+  failed_when: false
+
+- name: Assert required sysctl values are active
+  ansible.builtin.assert:
+    that:
+      - item.rc == 0
+      - item.stdout | trim == item.item.value
+    fail_msg: "Active sysctl {{ item.item.name }} must be {{ item.item.value }}; found {{ item.stdout | default('unavailable') | trim }}."
+  loop: "{{ hardening_validation_sysctl_values.results | rejectattr('skipped', 'defined') | list }}"
+
+- name: Read active SELinux mode for validation
+  ansible.builtin.command:
+    argv:
+      - getenforce
+  register: hardening_validation_selinux
+  changed_when: false
+  failed_when: false
+
+- name: Assert SELinux is enforcing
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_selinux.rc == 0
+      - hardening_validation_selinux.stdout == "Enforcing"
+    fail_msg: "SELinux must be active in Enforcing mode."
+
+- name: Read persistent SELinux policy settings
+  ansible.builtin.command:
+    argv:
+      - grep
+      - -E
+      - '^(SELINUX=enforcing|SELINUXTYPE=targeted)$'
+      - /etc/selinux/config
+  register: hardening_validation_selinux_config
+  changed_when: false
+  failed_when: false
+
+- name: Assert SELinux enforcing mode and targeted policy persist
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_selinux_config.rc == 0
+      - "'SELINUX=enforcing' in hardening_validation_selinux_config.stdout_lines"
+      - "'SELINUXTYPE=targeted' in hardening_validation_selinux_config.stdout_lines"
+    fail_msg: "SELinux must persist as enforcing with the targeted policy."
+
+- name: Check auditd service state
+  ansible.builtin.command:
+    argv:
+      - systemctl
+      - is-active
+      - auditd
+  register: hardening_validation_auditd
+  changed_when: false
+  failed_when: false
+
+- name: Check whether auditd is enabled
+  ansible.builtin.command:
+    argv:
+      - systemctl
+      - is-enabled
+      - auditd
+  register: hardening_validation_auditd_enabled
+  changed_when: false
+  failed_when: false
+
+- name: Assert auditd is running
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_auditd.stdout == "active"
+      - hardening_validation_auditd_enabled.stdout == "enabled"
+    fail_msg: "auditd must be enabled and running."
+
+- name: Read audit subsystem status for validation
+  ansible.builtin.command:
+    argv:
+      - auditctl
+      - -s
+  register: hardening_validation_audit_status
+  changed_when: false
+  failed_when: false
+
+- name: Assert the kernel audit subsystem is enabled
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_audit_status.rc == 0
+      - "'enabled 1' in hardening_validation_audit_status.stdout or 'enabled 2' in hardening_validation_audit_status.stdout"
+    fail_msg: "The kernel audit subsystem must be enabled."
+
+- name: Read currently loaded audit rules for validation
+  ansible.builtin.command:
+    argv:
+      - auditctl
+      - -l
+  register: hardening_validation_audit_rules
+  changed_when: false
+  failed_when: false
+
+- name: Assert required audit rules are loaded
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_audit_rules.rc == 0
+      - item in hardening_validation_audit_rules.stdout
+    fail_msg: "Required audit rule '{{ item }}' is not loaded."
+  loop:
+    - /etc/passwd
+    - /etc/shadow
+    - /etc/group
+    - /etc/gshadow
+    - /etc/sudoers
+    - /etc/sudoers.d
+    - /etc/ssh/sshd_config
+    - time-change
+    - network-change
+    - privileged-commands
+    - /etc/selinux/config
+
+- name: Check journald persistent storage configuration
+  ansible.builtin.command:
+    argv:
+      - grep
+      - -qE
+      - '^[[:space:]]*Storage[[:space:]]*=[[:space:]]*persistent[[:space:]]*$'
+      - /etc/systemd/journald.conf.d/60-hardening.conf
+  register: hardening_validation_journal_config
+  changed_when: false
+  failed_when: false
+
+- name: Check journald service state
+  ansible.builtin.command:
+    argv:
+      - systemctl
+      - is-active
+      - systemd-journald
+  register: hardening_validation_journald
+  changed_when: false
+  failed_when: false
+
+- name: Check rsyslog service state
+  ansible.builtin.command:
+    argv:
+      - systemctl
+      - is-active
+      - rsyslog
+  register: hardening_validation_rsyslog
+  changed_when: false
+  failed_when: false
+
+- name: Verify authentication and system logs are routed to persistent files
+  ansible.builtin.command:
+    argv:
+      - grep
+      - -R
+      - -qE
+      - "{{ item.pattern }}"
+      - /etc/rsyslog.conf
+      - /etc/rsyslog.d
+  loop:
+    - name: authentication
+      pattern: '^[[:space:]]*authpriv\.\*[[:space:]]+(/var/log/secure([[:space:]]|$)|action\(type="omfile"[[:space:]]+file="/var/log/secure"\))'
+    - name: system
+      pattern: '^[[:space:]]*\*\.info;mail\.none;authpriv\.none;cron\.none[[:space:]]+(/var/log/messages([[:space:]]|$)|action\(type="omfile"[[:space:]]+file="/var/log/messages"\))'
+  register: hardening_validation_rsyslog_routes
+  changed_when: false
+  failed_when: false
+
+- name: Assert authentication and system log routes exist
+  ansible.builtin.assert:
+    that: item.rc == 0
+    fail_msg: "rsyslog must route {{ item.item.name }} events to its standard log file."
+  loop: "{{ hardening_validation_rsyslog_routes.results }}"
+
+- name: Check logrotate timer state
+  ansible.builtin.command:
+    argv:
+      - systemctl
+      - is-active
+      - logrotate.timer
+  register: hardening_validation_logrotate
+  changed_when: false
+  failed_when: false
+
+- name: Verify system and authentication logs have logrotate rules
+  ansible.builtin.command:
+    argv:
+      - grep
+      - -qE
+      - "{{ item.pattern }}"
+      - /etc/logrotate.d/rsyslog
+  loop:
+    - name: system
+      pattern: '^[[:space:]]*/var/log/messages([[:space:]]|$)'
+    - name: authentication
+      pattern: '^[[:space:]]*/var/log/secure([[:space:]]|$)'
+  register: hardening_validation_syslog_rotation
+  changed_when: false
+  failed_when: false
+
+- name: Assert system and authentication logs are rotated
+  ansible.builtin.assert:
+    that: item.rc == 0
+    fail_msg: "logrotate must include the {{ item.item.name }} log file."
+  loop: "{{ hardening_validation_syslog_rotation.results }}"
+
+- name: Verify bounded audit log rotation settings
+  ansible.builtin.command:
+    argv:
+      - grep
+      - -qE
+      - "{{ item }}"
+      - /etc/audit/auditd.conf
+  loop:
+    - '^[[:space:]]*log_file[[:space:]]*=[[:space:]]*/var/log/audit/audit\.log[[:space:]]*$'
+    - '^[[:space:]]*max_log_file[[:space:]]*=[[:space:]]*50[[:space:]]*$'
+    - '^[[:space:]]*num_logs[[:space:]]*=[[:space:]]*10[[:space:]]*$'
+    - '^[[:space:]]*max_log_file_action[[:space:]]*=[[:space:]]*ROTATE[[:space:]]*$'
+  register: hardening_validation_audit_rotation
+  changed_when: false
+  failed_when: false
+
+- name: Assert audit log storage and rotation are configured
+  ansible.builtin.assert:
+    that: item.rc == 0
+    fail_msg: "auditd must write to /var/log/audit/audit.log and rotate bounded log files."
+  loop: "{{ hardening_validation_audit_rotation.results }}"
+
+- name: Verify persistent journal size limits
+  ansible.builtin.command:
+    argv:
+      - grep
+      - -qE
+      - "{{ item }}"
+      - /etc/systemd/journald.conf.d/60-hardening.conf
+  loop:
+    - '^SystemMaxUse=1G$'
+    - '^SystemKeepFree=1G$'
+    - '^SystemMaxFileSize=100M$'
+    - '^MaxRetentionSec=30day$'
+    - '^RuntimeMaxUse=256M$'
+  register: hardening_validation_journal_limits
+  changed_when: false
+  failed_when: false
+
+- name: Assert persistent journal storage is bounded
+  ansible.builtin.assert:
+    that: item.rc == 0
+    fail_msg: "journald must have each required storage limit configured."
+  loop: "{{ hardening_validation_journal_limits.results }}"
+
+- name: Check firewalld denied-traffic logging
+  ansible.builtin.command:
+    argv:
+      - firewall-cmd
+      - --get-log-denied
+  register: hardening_validation_firewall_log_denied
+  changed_when: false
+  failed_when: false
+
+- name: Inspect persistent journal directory
+  ansible.builtin.stat:
+    path: /var/log/journal
+  register: hardening_validation_journal_directory
+
+- name: Assert persistent logging is enabled
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_journal_config.rc == 0
+      - hardening_validation_journald.stdout == "active"
+      - hardening_validation_rsyslog.stdout == "active"
+      - hardening_validation_logrotate.stdout == "active"
+      - hardening_validation_journal_directory.stat.isdir
+      - hardening_validation_firewall_log_denied.stdout == "unicast"
+    fail_msg: "Persistent journald, rsyslog, scheduled rotation, and firewalld denied-traffic logging must be active."
+
+- name: Verify local and remote warning banner text
+  ansible.builtin.command:
+    argv:
+      - grep
+      - -F
+      - -q
+      - "This system is restricted to authorized users. Activity may be monitored and recorded. Unauthorized access may result in disciplinary or legal action."
+      - "{{ item }}"
+  loop:
+    - /etc/issue
+    - /etc/issue.net
+  register: hardening_validation_banner_files
+  changed_when: false
+  failed_when: false
+
+- name: Assert local and remote warning banners are configured
+  ansible.builtin.assert:
+    that: item.rc == 0
+    fail_msg: "Warning banner text is missing from {{ item.item }}."
+  loop: "{{ hardening_validation_banner_files.results }}"
+
+- name: Assert SSH references the remote warning banner
+  ansible.builtin.assert:
+    that:
+      - hardening_validation_sshd_effective.rc == 0
+      - "'banner /etc/issue.net' in (hardening_validation_sshd_effective.stdout | lower)"
+    fail_msg: "Effective SSH configuration must reference /etc/issue.net."

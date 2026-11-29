@@ -1,4 +1,14 @@
 ---
+- name: Confirm target is AlmaLinux 10 before making changes
+  ansible.builtin.assert:
+    that:
+      - ansible_facts.distribution == "AlmaLinux"
+      - ansible_facts.distribution_major_version == "10"
+    fail_msg: "This role is intended for AlmaLinux 10 only."
+  tags:
+    - always
+
+- import_tasks: banner.yml
 - import_tasks: ssh.yml
 - import_tasks: updates.yml
 - import_tasks: accounts.yml
@@ -9,5 +19,9 @@
 - import_tasks: logging.yml
 - import_tasks: permissions.yml
 - import_tasks: database.yml
-# - import_tasks: banner.yml
-# - import_tasks: validate.yml
+- import_tasks: validate.yml
+  tags:
+    - validate
+- import_tasks: evidence.yml
+  tags:
+    - validate

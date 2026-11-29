@@ -1,0 +1,223 @@
+2026-11-27 22:17:30,516 p=37512 u=kristine_johnson n=ansible | PLAY [Apply AlmaLinux security baseline] *****************************************************************************************************************************************
+2026-11-27 22:17:30,701 p=37512 u=kristine_johnson n=ansible | TASK [Gathering Facts] ***********************************************************************************************************************************************************
+2026-11-27 22:17:33,370 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:17:33,410 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Confirm target is AlmaLinux 10 before making changes] *************************************************************************************************
+2026-11-27 22:17:33,465 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-27 22:17:33,488 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Install local and remote login warning banners] *******************************************************************************************************
+2026-11-27 22:17:36,648 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/issue)
+2026-11-27 22:17:37,922 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/issue.net)
+2026-11-27 22:17:37,942 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Read local account records for SSH path lookup] *******************************************************************************************************
+2026-11-27 22:17:38,984 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:17:39,001 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Confirm the SSH administrator exists locally] *********************************************************************************************************
+2026-11-27 22:17:39,062 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-27 22:17:39,077 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Confirm the admin user has an authorized key] *********************************************************************************************************
+2026-11-27 22:17:39,854 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:17:39,878 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Stop if there is no key to fall back on] **************************************************************************************************************
+2026-11-27 22:17:39,943 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-27 22:17:39,959 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Install SSH hardening drop-in] ************************************************************************************************************************
+2026-11-27 22:17:41,842 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:17:41,989 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Read effective SSH banner configuration] **************************************************************************************************************
+2026-11-27 22:17:43,606 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:17:43,630 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Assert SSH references the remote warning banner] ******************************************************************************************************
+2026-11-27 22:17:43,854 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-27 22:17:43,872 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Refresh DNF package metadata] *************************************************************************************************************************
+2026-11-27 22:17:46,945 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:17:46,963 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Install available security updates] *******************************************************************************************************************
+2026-11-27 22:17:48,610 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:17:48,631 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Install dnf-automatic] ********************************************************************************************************************************
+2026-11-27 22:17:50,376 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:17:50,393 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Limit automatic updates to security fixes] ************************************************************************************************************
+2026-11-27 22:17:51,555 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:17:51,588 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Enable automatic installation of updates] *************************************************************************************************************
+2026-11-27 22:17:52,459 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:17:52,489 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Enable and start dnf-automatic timer] *****************************************************************************************************************
+2026-11-27 22:17:54,497 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:17:54,512 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Set password quality requirements] ********************************************************************************************************************
+2026-11-27 22:17:55,320 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'minlen', 'value': '14'})
+2026-11-27 22:17:56,283 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'dcredit', 'value': '-1'})
+2026-11-27 22:17:57,034 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'ucredit', 'value': '-1'})
+2026-11-27 22:17:57,777 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'lcredit', 'value': '-1'})
+2026-11-27 22:17:58,538 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'ocredit', 'value': '-1'})
+2026-11-27 22:17:58,559 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Set password aging defaults for new accounts] *********************************************************************************************************
+2026-11-27 22:17:59,350 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'PASS_MAX_DAYS', 'value': '90'})
+2026-11-27 22:18:00,076 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'PASS_MIN_DAYS', 'value': '1'})
+2026-11-27 22:18:00,798 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'PASS_WARN_AGE', 'value': '7'})
+2026-11-27 22:18:00,817 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Set inactive-account lock default] ********************************************************************************************************************
+2026-11-27 22:18:01,590 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:01,606 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Read local account records] ***************************************************************************************************************************
+2026-11-27 22:18:02,371 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:02,386 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Define accounts used for automation] ******************************************************************************************************************
+2026-11-27 22:18:02,478 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:02,494 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Confirm automation accounts exist] ********************************************************************************************************************
+2026-11-27 22:18:02,555 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item=kjohnson) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": "kjohnson",
+    "msg": "All assertions passed"
+}
+2026-11-27 22:18:02,571 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Apply password aging to existing interactive users] ***************************************************************************************************
+2026-11-27 22:18:02,665 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'root', 'value': ['x', '0', '0', 'Super User', '/root', '/bin/bash']}) 
+2026-11-27 22:18:02,672 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'bin', 'value': ['x', '1', '1', 'bin', '/bin', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,683 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'daemon', 'value': ['x', '2', '2', 'daemon', '/sbin', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,697 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'adm', 'value': ['x', '3', '4', 'adm', '/var/adm', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,708 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'lp', 'value': ['x', '4', '7', 'lp', '/var/spool/lpd', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,718 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sync', 'value': ['x', '5', '0', 'sync', '/sbin', '/bin/sync']}) 
+2026-11-27 22:18:02,726 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'shutdown', 'value': ['x', '6', '0', 'shutdown', '/sbin', '/sbin/shutdown']}) 
+2026-11-27 22:18:02,736 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'halt', 'value': ['x', '7', '0', 'halt', '/sbin', '/sbin/halt']}) 
+2026-11-27 22:18:02,746 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'mail', 'value': ['x', '8', '12', 'mail', '/var/spool/mail', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,756 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'operator', 'value': ['x', '11', '0', 'operator', '/root', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,766 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'games', 'value': ['x', '12', '100', 'games', '/usr/games', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,775 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'ftp', 'value': ['x', '14', '50', 'FTP User', '/var/ftp', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,798 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'nobody', 'value': ['x', '65534', '65534', 'Kernel Overflow User', '/', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,814 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'tss', 'value': ['x', '59', '59', 'Account used for TPM access', '/', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,827 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'systemd-oom', 'value': ['x', '999', '999', 'systemd Userspace OOM Killer', '/', '/sbin/nologin']}) 
+2026-11-27 22:18:02,837 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'dbus', 'value': ['x', '81', '81', 'System Message Bus', '/', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,848 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'polkitd', 'value': ['x', '114', '114', 'User for polkitd', '/', '/sbin/nologin']}) 
+2026-11-27 22:18:02,856 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sssd', 'value': ['x', '998', '997', 'User for sssd', '/run/sssd', '/sbin/nologin']}) 
+2026-11-27 22:18:02,863 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sshd', 'value': ['x', '74', '74', 'Privilege-separated SSH', '/usr/share/empty.sshd', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,876 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'chrony', 'value': ['x', '997', '996', 'chrony system user', '/var/lib/chrony', '/sbin/nologin']}) 
+2026-11-27 22:18:02,886 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'systemd-coredump', 'value': ['x', '994', '994', 'systemd Core Dumper', '/', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,911 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'kjohnson', 'value': ['x', '1000', '1000', 'Kristine Johnson', '/home/kjohnson', '/bin/bash']}) 
+2026-11-27 22:18:02,919 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'apache', 'value': ['x', '48', '48', 'Apache', '/usr/share/httpd', '/sbin/nologin']}) 
+2026-11-27 22:18:02,927 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'mysql', 'value': ['x', '27', '27', 'MySQL Server', '/var/lib/mysql', '/sbin/nologin']}) 
+2026-11-27 22:18:02,938 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'nginx', 'value': ['x', '993', '993', 'Nginx web server', '/var/lib/nginx', '/sbin/nologin']}) 
+2026-11-27 22:18:02,946 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'geoclue', 'value': ['x', '992', '992', 'User for geoclue', '/var/lib/geoclue', '/sbin/nologin']}) 
+2026-11-27 22:18:02,957 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'rtkit', 'value': ['x', '172', '172', 'RealtimeKit', '/', '/sbin/nologin']}) 
+2026-11-27 22:18:02,966 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'pipewire', 'value': ['x', '991', '991', 'PipeWire System Daemon', '/run/pipewire', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,977 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'wordpress', 'value': ['x', '990', '1001', 'Wordpress system user', '/var/www/wordpress', '/usr/sbin/nologin']}) 
+2026-11-27 22:18:02,989 p=37512 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-27 22:18:03,003 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Read inactivity values for existing non-automation users] *********************************************************************************************
+2026-11-27 22:18:03,105 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,112 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,126 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,136 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,147 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,155 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,165 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,175 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,189 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,197 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,206 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,214 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,229 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,238 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,246 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,255 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,264 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,273 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,284 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,291 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,301 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,325 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,334 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,345 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,355 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,363 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,373 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,383 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,393 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-27 22:18:03,398 p=37512 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-27 22:18:03,414 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Set the inactive period for existing non-automation users] ********************************************************************************************
+2026-11-27 22:18:03,498 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'root', 'value': ['x', '0', '0', 'Super User', '/root', '/bin/bash']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,503 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'bin', 'value': ['x', '1', '1', 'bin', '/bin', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,513 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'daemon', 'value': ['x', '2', '2', 'daemon', '/sbin', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,519 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'adm', 'value': ['x', '3', '4', 'adm', '/var/adm', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,527 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'lp', 'value': ['x', '4', '7', 'lp', '/var/spool/lpd', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,536 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'sync', 'value': ['x', '5', '0', 'sync', '/sbin', '/bin/sync']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,545 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'shutdown', 'value': ['x', '6', '0', 'shutdown', '/sbin', '/sbin/shutdown']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,550 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'halt', 'value': ['x', '7', '0', 'halt', '/sbin', '/sbin/halt']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,560 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'mail', 'value': ['x', '8', '12', 'mail', '/var/spool/mail', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,570 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'operator', 'value': ['x', '11', '0', 'operator', '/root', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,579 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'games', 'value': ['x', '12', '100', 'games', '/usr/games', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,589 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'ftp', 'value': ['x', '14', '50', 'FTP User', '/var/ftp', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,599 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int < 60000', 'item': {'key': 'nobody', 'value': ['x', '65534', '65534', 'Kernel Overflow User', '/', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,610 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'tss', 'value': ['x', '59', '59', 'Account used for TPM access', '/', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,619 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'systemd-oom', 'value': ['x', '999', '999', 'systemd Userspace OOM Killer', '/', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,627 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'dbus', 'value': ['x', '81', '81', 'System Message Bus', '/', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,634 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'polkitd', 'value': ['x', '114', '114', 'User for polkitd', '/', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,642 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'sssd', 'value': ['x', '998', '997', 'User for sssd', '/run/sssd', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,651 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'sshd', 'value': ['x', '74', '74', 'Privilege-separated SSH', '/usr/share/empty.sshd', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,661 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'chrony', 'value': ['x', '997', '996', 'chrony system user', '/var/lib/chrony', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,671 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'systemd-coredump', 'value': ['x', '994', '994', 'systemd Core Dumper', '/', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,679 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.key not in hardening_automation_users', 'item': {'key': 'kjohnson', 'value': ['x', '1000', '1000', 'Kristine Johnson', '/home/kjohnson', '/bin/bash']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,689 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'apache', 'value': ['x', '48', '48', 'Apache', '/usr/share/httpd', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,699 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'mysql', 'value': ['x', '27', '27', 'MySQL Server', '/var/lib/mysql', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,706 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'nginx', 'value': ['x', '993', '993', 'Nginx web server', '/var/lib/nginx', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,713 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'geoclue', 'value': ['x', '992', '992', 'User for geoclue', '/var/lib/geoclue', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,721 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'rtkit', 'value': ['x', '172', '172', 'RealtimeKit', '/', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,730 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'pipewire', 'value': ['x', '991', '991', 'PipeWire System Daemon', '/run/pipewire', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,741 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'wordpress', 'value': ['x', '990', '1001', 'Wordpress system user', '/var/www/wordpress', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-27 22:18:03,762 p=37512 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-27 22:18:03,777 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Create a dedicated faillock exemption group] **********************************************************************************************************
+2026-11-27 22:18:04,814 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:04,831 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Exempt automation accounts from faillock lockout] *****************************************************************************************************
+2026-11-27 22:18:06,055 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item=kjohnson)
+2026-11-27 22:18:06,074 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Read the current authselect profile] ******************************************************************************************************************
+2026-11-27 22:18:06,842 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:06,856 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Enable faillock through the active authselect profile] ************************************************************************************************
+2026-11-27 22:18:06,899 p=37512 u=kristine_johnson n=ansible | skipping: [alma01] => (item=with-faillock) 
+2026-11-27 22:18:06,902 p=37512 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-27 22:18:06,917 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Apply authselect profile changes] *********************************************************************************************************************
+2026-11-27 22:18:06,958 p=37512 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-27 22:18:06,973 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Verify authselect-managed PAM files] ******************************************************************************************************************
+2026-11-27 22:18:07,733 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:07,747 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Read the active authselect features] ******************************************************************************************************************
+2026-11-27 22:18:09,799 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:09,814 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Assert the required PAM features are enabled] *********************************************************************************************************
+2026-11-27 22:18:09,868 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-27 22:18:09,883 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Verify pam_pwquality is active in both PAM stacks] ****************************************************************************************************
+2026-11-27 22:18:10,670 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/pam.d/system-auth)
+2026-11-27 22:18:11,399 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/pam.d/password-auth)
+2026-11-27 22:18:11,417 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Assert password quality is enforced by PAM] ***********************************************************************************************************
+2026-11-27 22:18:11,531 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-27 22:18:11,549 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Configure the faillock exemption group] ***************************************************************************************************************
+2026-11-27 22:18:12,317 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:12,332 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Configure faillock thresholds] ************************************************************************************************************************
+2026-11-27 22:18:13,122 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'deny', 'value': 5})
+2026-11-27 22:18:13,835 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'fail_interval', 'value': 900})
+2026-11-27 22:18:14,558 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'unlock_time', 'value': 900})
+2026-11-27 22:18:14,578 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Ensure root-equivalent faillock behavior is not enabled] **********************************************************************************************
+2026-11-27 22:18:15,350 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:15,366 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Install firewalld] ************************************************************************************************************************************
+2026-11-27 22:18:16,944 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:16,960 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Enable and start firewalld] ***************************************************************************************************************************
+2026-11-27 22:18:17,982 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:17,998 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Calculate the allowed firewall services] **************************************************************************************************************
+2026-11-27 22:18:18,094 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:18,107 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Validate firewall allowlist inputs] *******************************************************************************************************************
+2026-11-27 22:18:18,160 p=37512 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-27 22:18:18,176 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Allow SSH from the management network] ****************************************************************************************************************
+2026-11-27 22:18:19,467 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:19,484 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Allow required application services] ******************************************************************************************************************
+2026-11-27 22:18:19,526 p=37512 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-27 22:18:19,540 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Allow required application ports] *********************************************************************************************************************
+2026-11-27 22:18:19,576 p=37512 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-27 22:18:19,592 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Place the interface in the intended zone] *************************************************************************************************************
+2026-11-27 22:18:20,528 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:20,544 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Set the zone to drop unapproved inbound traffic] ******************************************************************************************************
+2026-11-27 22:18:21,487 p=37512 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-27 22:18:21,541 p=37512 u=kristine_johnson n=ansible | TASK [security_hardening : Read the runtime firewall zone target] ****************************************************************************************************************
+2026-11-27 22:18:22,837 p=37512 u=kristine_johnson n=ansible | fatal: [alma01]: FAILED! => {"changed": false, "cmd": ["firewall-cmd", "--zone=public", "--get-target"], "delta": "0:00:00.288045", "end": "2026-11-27 22:18:23.238734", "msg": "non-zero return code", "rc": 2, "start": "2026-11-27 22:18:22.950689", "stderr": "usage: 'firewall-cmd --help' for usage information or see firewall-cmd(1) man page\nOption can be used only with --permanent.", "stderr_lines": ["usage: 'firewall-cmd --help' for usage information or see firewall-cmd(1) man page", "Option can be used only with --permanent."], "stdout": "", "stdout_lines": []}
+2026-11-27 22:18:22,848 p=37512 u=kristine_johnson n=ansible | PLAY RECAP ***********************************************************************************************************************************************************************
+2026-11-27 22:18:22,850 p=37512 u=kristine_johnson n=ansible | alma01                     : ok=40   changed=0    unreachable=0    failed=1    skipped=7    rescued=0    ignored=0   

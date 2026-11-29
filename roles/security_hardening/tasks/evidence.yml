@@ -1,0 +1,24 @@
+---
+- name: Create the security baseline evidence directory
+  ansible.builtin.file:
+    path: /var/log/security-hardening
+    state: directory
+    owner: root
+    group: root
+    mode: "0750"
+
+- name: Save security baseline validation evidence on the target
+  ansible.builtin.template:
+    src: hardening-evidence.log.j2
+    dest: /var/log/security-hardening/validation.log
+    owner: root
+    group: root
+    mode: "0640"
+
+- name: Restore SELinux context on security baseline evidence
+  ansible.builtin.command:
+    argv:
+      - restorecon
+      - -RF
+      - /var/log/security-hardening
+  changed_when: false

@@ -63,14 +63,22 @@
     target: DROP
     permanent: true
     state: present
-  register: hardening_firewall_target
+
+- name: Read the runtime firewall zone configuration
+  ansible.builtin.command:
+    argv:
+      - firewall-cmd
+      - "--zone={{ hardening_firewall_zone }}"
+      - --list-all
+  register: hardening_firewall_runtime_target
+  changed_when: false
 
 - name: Apply the permanent zone target to the running firewall
   ansible.builtin.command:
     argv:
       - firewall-cmd
       - --reload
-  when: hardening_firewall_target.changed
+  when: "'target: DROP' not in hardening_firewall_runtime_target.stdout"
   changed_when: false
 
 - name: Read runtime services in the firewall zone

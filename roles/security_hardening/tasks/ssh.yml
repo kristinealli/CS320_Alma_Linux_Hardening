@@ -28,3 +28,16 @@
     mode: "0600"
     validate: /usr/sbin/sshd -t -f %s
   notify: Reload sshd
+
+- name: Read effective SSH banner configuration
+  ansible.builtin.command:
+    argv:
+      - sshd
+      - -T
+  register: hardening_sshd_banner
+  changed_when: false
+
+- name: Assert SSH references the remote warning banner
+  ansible.builtin.assert:
+    that: "'banner /etc/issue.net' in (hardening_sshd_banner.stdout | lower)"
+    fail_msg: "sshd must display /etc/issue.net as its pre-authentication warning banner."

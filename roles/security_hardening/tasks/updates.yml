@@ -3,7 +3,7 @@
   ansible.builtin.dnf:
     update_cache: yes
 
-- name: Install  available security updates
+- name: Install available security updates
   ansible.builtin.dnf:
     name: "*"
     state: latest
@@ -32,8 +32,3 @@
     name: dnf-automatic.timer
     enabled: true
     state: started
-
-- name: Confirm host is still on AlmaLinux 10
-  ansible.builtin.assert:
-    that: ansible_facts['distribution_major_version'] == "10"
-    fail_msg: "Unexpected major release; stopping."

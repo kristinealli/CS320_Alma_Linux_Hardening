@@ -1,0 +1,11 @@
+---
+- name: Install local and remote login warning banners
+  ansible.builtin.template:
+    src: login-warning-banner.j2
+    dest: "{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - /etc/issue
+    - /etc/issue.net

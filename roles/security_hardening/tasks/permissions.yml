@@ -1,11 +1,4 @@
 ---
-- name: Verify AlmaLinux 10 before enforcing account-file permissions
-  ansible.builtin.assert:
-    that:
-      - ansible_facts.distribution == "AlmaLinux"
-      - ansible_facts.distribution_major_version == "10"
-    fail_msg: "Account-file permissions are verified for AlmaLinux 10 only."
-
 - name: Read local account records
   ansible.builtin.getent:
     database: passwd
