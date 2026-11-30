@@ -94,8 +94,7 @@ ansible -i inventory.ini linux_servers -b -m ansible.builtin.command \
 ```
 
 The validation-only run should identify the changed `sysctl` value. The final
-full run should restore it and pass validation. Use a disposable VM snapshot,
-and do not leave the test setting in place.
+full run should restore it and pass validation. 
 
 ## Framework Alignment
 
