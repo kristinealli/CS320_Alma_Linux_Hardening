@@ -307,26 +307,29 @@
   ansible.builtin.assert:
     that:
       - hardening_validation_sshd_effective.rc == 0
-      - "'permitrootlogin no' in (hardening_validation_sshd_effective.stdout | lower)"
+      - "'permitrootlogin no' in hardening_validation_sshd_effective.stdout_lines"
     fail_msg: "Effective SSH configuration must set PermitRootLogin no."
 
 - name: Assert SSH password authentication is disabled
   ansible.builtin.assert:
     that:
       - hardening_validation_sshd_effective.rc == 0
-      - "'passwordauthentication no' in (hardening_validation_sshd_effective.stdout | lower)"
+      - "'passwordauthentication no' in hardening_validation_sshd_effective.stdout_lines"
     fail_msg: "Effective SSH configuration must set PasswordAuthentication no."
 
 - name: Assert remaining SSH access protections are active
   ansible.builtin.assert:
     that:
-      - "'permitemptypasswords no' in (hardening_validation_sshd_effective.stdout | lower)"
-      - "'maxauthtries 3' in (hardening_validation_sshd_effective.stdout | lower)"
-      - "'clientaliveinterval 300' in (hardening_validation_sshd_effective.stdout | lower)"
-      - "'clientalivecountmax 0' in (hardening_validation_sshd_effective.stdout | lower)"
-      - "'x11forwarding no' in (hardening_validation_sshd_effective.stdout | lower)"
-      - "'allowtcpforwarding no' in (hardening_validation_sshd_effective.stdout | lower)"
-      - "('allowusers ' ~ (hardening_ssh_allow_users | string | lower)) in (hardening_validation_sshd_effective.stdout | lower)"
+      - "'permitemptypasswords no' in hardening_validation_sshd_effective.stdout_lines"
+      - "'maxauthtries 3' in hardening_validation_sshd_effective.stdout_lines"
+      - "'clientaliveinterval 300' in hardening_validation_sshd_effective.stdout_lines"
+      - "'clientalivecountmax 0' in hardening_validation_sshd_effective.stdout_lines"
+      - "'x11forwarding no' in hardening_validation_sshd_effective.stdout_lines"
+      - "'allowtcpforwarding no' in hardening_validation_sshd_effective.stdout_lines"
+      - "('allowusers ' ~ (hardening_ssh_allow_users | string | lower)) in hardening_validation_sshd_effective.stdout_lines"
+      - "'logingracetime 30' in hardening_validation_sshd_effective.stdout_lines"
+      - "'pubkeyauthentication yes' in hardening_validation_sshd_effective.stdout_lines"
+      - "'kbdinteractiveauthentication no' in hardening_validation_sshd_effective.stdout_lines"
     fail_msg: "Effective SSH configuration must enforce the required account, forwarding, and session restrictions."
 
 - name: Inspect sensitive file ownership and permissions
@@ -502,7 +505,7 @@
   ansible.builtin.assert:
     that:
       - hardening_validation_audit_rules.rc == 0
-      - item in hardening_validation_audit_rules.stdout
+      - item in hardening_validation_audit_rules.stdout or (item ~ '/') in hardening_validation_audit_rules.stdout
     fail_msg: "Required audit rule '{{ item }}' is not loaded."
   loop:
     - /etc/passwd
@@ -512,6 +515,7 @@
     - /etc/sudoers
     - /etc/sudoers.d
     - /etc/ssh/sshd_config
+    - /etc/ssh/sshd_config.d
     - time-change
     - network-change
     - privileged-commands
@@ -699,5 +703,5 @@
   ansible.builtin.assert:
     that:
       - hardening_validation_sshd_effective.rc == 0
-      - "'banner /etc/issue.net' in (hardening_validation_sshd_effective.stdout | lower)"
+      - "'banner /etc/issue.net' in hardening_validation_sshd_effective.stdout_lines"
     fail_msg: "Effective SSH configuration must reference /etc/issue.net."

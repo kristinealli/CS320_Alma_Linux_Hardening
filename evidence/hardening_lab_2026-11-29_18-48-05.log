@@ -1,0 +1,2402 @@
+2026-11-29 18:48:15,814 p=52125 u=kristine_johnson n=ansible | PLAY [Apply AlmaLinux security baseline] *****************************************************************************************************************************************
+2026-11-29 18:48:16,091 p=52125 u=kristine_johnson n=ansible | TASK [Gathering Facts] ***********************************************************************************************************************************************************
+2026-11-29 18:48:20,724 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:20,768 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Confirm target is AlmaLinux 10 before making changes] *************************************************************************************************
+2026-11-29 18:48:21,362 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:48:21,387 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Install local and remote login warning banners] *******************************************************************************************************
+2026-11-29 18:48:25,529 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/issue)
+2026-11-29 18:48:26,881 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/issue.net)
+2026-11-29 18:48:26,902 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read local account records for SSH path lookup] *******************************************************************************************************
+2026-11-29 18:48:28,125 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:28,139 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Confirm the SSH administrator exists locally] *********************************************************************************************************
+2026-11-29 18:48:28,191 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:48:28,205 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Confirm the admin user has an authorized key] *********************************************************************************************************
+2026-11-29 18:48:29,017 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:29,033 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Stop if there is no usable authorized key] ************************************************************************************************************
+2026-11-29 18:48:29,257 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:48:29,272 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Install SSH hardening drop-in] ************************************************************************************************************************
+2026-11-29 18:48:30,685 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:30,702 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Validate the complete SSH configuration] **************************************************************************************************************
+2026-11-29 18:48:31,772 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:31,789 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Apply pending SSH configuration changes] **************************************************************************************************************
+2026-11-29 18:48:31,816 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read effective SSH banner configuration] **************************************************************************************************************
+2026-11-29 18:48:32,622 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:32,639 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert SSH references the remote warning banner] ******************************************************************************************************
+2026-11-29 18:48:32,739 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:48:32,757 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Refresh DNF package metadata] *************************************************************************************************************************
+2026-11-29 18:48:35,640 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:35,655 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Install available security updates] *******************************************************************************************************************
+2026-11-29 18:48:37,228 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:37,248 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Install dnf-automatic] ********************************************************************************************************************************
+2026-11-29 18:48:38,817 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:38,833 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Limit automatic updates to security fixes] ************************************************************************************************************
+2026-11-29 18:48:40,032 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:40,048 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Enable automatic installation of updates] *************************************************************************************************************
+2026-11-29 18:48:40,795 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:40,809 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Enable and start dnf-automatic timer] *****************************************************************************************************************
+2026-11-29 18:48:42,893 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:42,908 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Set password quality requirements] ********************************************************************************************************************
+2026-11-29 18:48:45,190 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'minlen', 'value': '14'})
+2026-11-29 18:48:45,892 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'dcredit', 'value': '-1'})
+2026-11-29 18:48:46,588 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'ucredit', 'value': '-1'})
+2026-11-29 18:48:47,277 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'lcredit', 'value': '-1'})
+2026-11-29 18:48:47,985 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'ocredit', 'value': '-1'})
+2026-11-29 18:48:48,006 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Set password aging defaults for new accounts] *********************************************************************************************************
+2026-11-29 18:48:52,307 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'PASS_MAX_DAYS', 'value': '90'})
+2026-11-29 18:48:53,167 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'PASS_MIN_DAYS', 'value': '1'})
+2026-11-29 18:48:53,886 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'PASS_WARN_AGE', 'value': '7'})
+2026-11-29 18:48:53,932 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Set inactive-account lock default] ********************************************************************************************************************
+2026-11-29 18:48:54,734 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:54,752 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read local account records] ***************************************************************************************************************************
+2026-11-29 18:48:55,537 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:55,554 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Define accounts used for automation] ******************************************************************************************************************
+2026-11-29 18:48:55,727 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:55,781 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Confirm automation accounts exist] ********************************************************************************************************************
+2026-11-29 18:48:55,840 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=kjohnson) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": "kjohnson",
+    "msg": "All assertions passed"
+}
+2026-11-29 18:48:55,858 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Apply password aging to existing interactive users] ***************************************************************************************************
+2026-11-29 18:48:55,988 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'root', 'value': ['x', '0', '0', 'Super User', '/root', '/bin/bash']}) 
+2026-11-29 18:48:55,995 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'bin', 'value': ['x', '1', '1', 'bin', '/bin', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,004 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'daemon', 'value': ['x', '2', '2', 'daemon', '/sbin', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,015 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'adm', 'value': ['x', '3', '4', 'adm', '/var/adm', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,023 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'lp', 'value': ['x', '4', '7', 'lp', '/var/spool/lpd', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,031 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sync', 'value': ['x', '5', '0', 'sync', '/sbin', '/bin/sync']}) 
+2026-11-29 18:48:56,042 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'shutdown', 'value': ['x', '6', '0', 'shutdown', '/sbin', '/sbin/shutdown']}) 
+2026-11-29 18:48:56,049 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'halt', 'value': ['x', '7', '0', 'halt', '/sbin', '/sbin/halt']}) 
+2026-11-29 18:48:56,061 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'mail', 'value': ['x', '8', '12', 'mail', '/var/spool/mail', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,070 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'operator', 'value': ['x', '11', '0', 'operator', '/root', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,082 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'games', 'value': ['x', '12', '100', 'games', '/usr/games', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,090 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'ftp', 'value': ['x', '14', '50', 'FTP User', '/var/ftp', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,107 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'nobody', 'value': ['x', '65534', '65534', 'Kernel Overflow User', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,113 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'tss', 'value': ['x', '59', '59', 'Account used for TPM access', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,120 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'systemd-oom', 'value': ['x', '999', '999', 'systemd Userspace OOM Killer', '/', '/sbin/nologin']}) 
+2026-11-29 18:48:56,130 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'dbus', 'value': ['x', '81', '81', 'System Message Bus', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,138 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'polkitd', 'value': ['x', '114', '114', 'User for polkitd', '/', '/sbin/nologin']}) 
+2026-11-29 18:48:56,149 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sssd', 'value': ['x', '998', '997', 'User for sssd', '/run/sssd', '/sbin/nologin']}) 
+2026-11-29 18:48:56,157 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sshd', 'value': ['x', '74', '74', 'Privilege-separated SSH', '/usr/share/empty.sshd', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,174 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'chrony', 'value': ['x', '997', '996', 'chrony system user', '/var/lib/chrony', '/sbin/nologin']}) 
+2026-11-29 18:48:56,202 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'systemd-coredump', 'value': ['x', '994', '994', 'systemd Core Dumper', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,290 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'kjohnson', 'value': ['x', '1000', '1000', 'Kristine Johnson', '/home/kjohnson', '/bin/bash']}) 
+2026-11-29 18:48:56,304 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'apache', 'value': ['x', '48', '48', 'Apache', '/usr/share/httpd', '/sbin/nologin']}) 
+2026-11-29 18:48:56,322 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'mysql', 'value': ['x', '27', '27', 'MySQL Server', '/var/lib/mysql', '/sbin/nologin']}) 
+2026-11-29 18:48:56,338 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'nginx', 'value': ['x', '993', '993', 'Nginx web server', '/var/lib/nginx', '/sbin/nologin']}) 
+2026-11-29 18:48:56,346 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'geoclue', 'value': ['x', '992', '992', 'User for geoclue', '/var/lib/geoclue', '/sbin/nologin']}) 
+2026-11-29 18:48:56,360 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'rtkit', 'value': ['x', '172', '172', 'RealtimeKit', '/', '/sbin/nologin']}) 
+2026-11-29 18:48:56,368 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'pipewire', 'value': ['x', '991', '991', 'PipeWire System Daemon', '/run/pipewire', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,379 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'wordpress', 'value': ['x', '990', '1001', 'Wordpress system user', '/var/www/wordpress', '/usr/sbin/nologin']}) 
+2026-11-29 18:48:56,397 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:48:56,418 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read inactivity values for existing non-automation users] *********************************************************************************************
+2026-11-29 18:48:56,537 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,544 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,554 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,563 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,572 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,583 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,593 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,600 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,608 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,619 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,627 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,637 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,651 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,663 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,673 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,682 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,698 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,705 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,716 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,724 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,734 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,760 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,770 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,780 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,788 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,800 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,809 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,818 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,827 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:48:56,835 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:48:56,851 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Set the inactive period for existing non-automation users] ********************************************************************************************
+2026-11-29 18:48:56,957 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'root', 'value': ['x', '0', '0', 'Super User', '/root', '/bin/bash']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:56,962 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'bin', 'value': ['x', '1', '1', 'bin', '/bin', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:56,971 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'daemon', 'value': ['x', '2', '2', 'daemon', '/sbin', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:56,981 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'adm', 'value': ['x', '3', '4', 'adm', '/var/adm', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:56,990 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'lp', 'value': ['x', '4', '7', 'lp', '/var/spool/lpd', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:56,998 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'sync', 'value': ['x', '5', '0', 'sync', '/sbin', '/bin/sync']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,007 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'shutdown', 'value': ['x', '6', '0', 'shutdown', '/sbin', '/sbin/shutdown']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,014 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'halt', 'value': ['x', '7', '0', 'halt', '/sbin', '/sbin/halt']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,025 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'mail', 'value': ['x', '8', '12', 'mail', '/var/spool/mail', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,033 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'operator', 'value': ['x', '11', '0', 'operator', '/root', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,041 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'games', 'value': ['x', '12', '100', 'games', '/usr/games', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,050 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'ftp', 'value': ['x', '14', '50', 'FTP User', '/var/ftp', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,058 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int < 60000', 'item': {'key': 'nobody', 'value': ['x', '65534', '65534', 'Kernel Overflow User', '/', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,069 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'tss', 'value': ['x', '59', '59', 'Account used for TPM access', '/', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,076 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'systemd-oom', 'value': ['x', '999', '999', 'systemd Userspace OOM Killer', '/', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,086 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'dbus', 'value': ['x', '81', '81', 'System Message Bus', '/', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,093 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'polkitd', 'value': ['x', '114', '114', 'User for polkitd', '/', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,102 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'sssd', 'value': ['x', '998', '997', 'User for sssd', '/run/sssd', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,110 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'sshd', 'value': ['x', '74', '74', 'Privilege-separated SSH', '/usr/share/empty.sshd', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,121 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'chrony', 'value': ['x', '997', '996', 'chrony system user', '/var/lib/chrony', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,128 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'systemd-coredump', 'value': ['x', '994', '994', 'systemd Core Dumper', '/', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,139 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.key not in hardening_automation_users', 'item': {'key': 'kjohnson', 'value': ['x', '1000', '1000', 'Kristine Johnson', '/home/kjohnson', '/bin/bash']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,147 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'apache', 'value': ['x', '48', '48', 'Apache', '/usr/share/httpd', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,161 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'mysql', 'value': ['x', '27', '27', 'MySQL Server', '/var/lib/mysql', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,169 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'nginx', 'value': ['x', '993', '993', 'Nginx web server', '/var/lib/nginx', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,185 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'geoclue', 'value': ['x', '992', '992', 'User for geoclue', '/var/lib/geoclue', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,197 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'rtkit', 'value': ['x', '172', '172', 'RealtimeKit', '/', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,207 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'pipewire', 'value': ['x', '991', '991', 'PipeWire System Daemon', '/run/pipewire', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,218 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'wordpress', 'value': ['x', '990', '1001', 'Wordpress system user', '/var/www/wordpress', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:48:57,230 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:48:57,246 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Create a dedicated faillock exemption group] **********************************************************************************************************
+2026-11-29 18:48:58,486 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:48:58,502 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Exempt automation accounts from faillock lockout] *****************************************************************************************************
+2026-11-29 18:48:59,902 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=kjohnson)
+2026-11-29 18:48:59,918 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read the current authselect profile] ******************************************************************************************************************
+2026-11-29 18:49:00,692 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:00,707 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Enable faillock through the active authselect profile] ************************************************************************************************
+2026-11-29 18:49:00,752 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item=with-faillock) 
+2026-11-29 18:49:00,756 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:49:00,772 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Apply authselect profile changes] *********************************************************************************************************************
+2026-11-29 18:49:00,817 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:49:00,832 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Verify authselect-managed PAM files] ******************************************************************************************************************
+2026-11-29 18:49:01,601 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:01,617 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read the active authselect features] ******************************************************************************************************************
+2026-11-29 18:49:02,408 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:02,428 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert the required PAM features are enabled] *********************************************************************************************************
+2026-11-29 18:49:02,470 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:49:02,485 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Verify pam_pwquality is active in both PAM stacks] ****************************************************************************************************
+2026-11-29 18:49:03,251 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/pam.d/system-auth)
+2026-11-29 18:49:03,951 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/pam.d/password-auth)
+2026-11-29 18:49:03,970 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert password quality is enforced by PAM] ***********************************************************************************************************
+2026-11-29 18:49:04,071 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:49:04,085 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Configure the faillock exemption group] ***************************************************************************************************************
+2026-11-29 18:49:04,853 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:04,867 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Configure faillock thresholds] ************************************************************************************************************************
+2026-11-29 18:49:05,747 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'deny', 'value': 5})
+2026-11-29 18:49:06,454 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'fail_interval', 'value': 900})
+2026-11-29 18:49:07,171 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'unlock_time', 'value': 900})
+2026-11-29 18:49:07,198 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Ensure root-equivalent faillock behavior is not enabled] **********************************************************************************************
+2026-11-29 18:49:07,938 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:07,953 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Install firewalld] ************************************************************************************************************************************
+2026-11-29 18:49:09,657 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:09,671 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Enable and start firewalld] ***************************************************************************************************************************
+2026-11-29 18:49:10,736 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:10,750 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Calculate the allowed firewall services] **************************************************************************************************************
+2026-11-29 18:49:10,844 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:10,866 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Validate firewall allowlist inputs] *******************************************************************************************************************
+2026-11-29 18:49:10,918 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:49:10,934 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Allow SSH from the management network] ****************************************************************************************************************
+2026-11-29 18:49:13,706 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:13,721 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Allow required application services] ******************************************************************************************************************
+2026-11-29 18:49:13,756 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:49:13,778 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Allow required application ports] *********************************************************************************************************************
+2026-11-29 18:49:13,812 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:49:13,829 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Place the interface in the intended zone] *************************************************************************************************************
+2026-11-29 18:49:14,830 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:14,845 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Set the zone to drop unapproved inbound traffic] ******************************************************************************************************
+2026-11-29 18:49:15,795 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:15,811 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read the runtime firewall zone configuration] *********************************************************************************************************
+2026-11-29 18:49:16,954 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:16,968 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Apply the permanent zone target to the running firewall] **********************************************************************************************
+2026-11-29 18:49:17,002 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:49:17,016 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime services in the firewall zone] ***********************************************************************************************************
+2026-11-29 18:49:19,656 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:19,671 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent services in the firewall zone] *********************************************************************************************************
+2026-11-29 18:49:20,835 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:20,851 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime ports in the firewall zone] **************************************************************************************************************
+2026-11-29 18:49:22,021 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:22,048 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent ports in the firewall zone] ************************************************************************************************************
+2026-11-29 18:49:23,326 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:23,343 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime protocols in the firewall zone] **********************************************************************************************************
+2026-11-29 18:49:24,522 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:24,538 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent protocols in the firewall zone] ********************************************************************************************************
+2026-11-29 18:49:25,723 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:25,739 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime rich rules in the firewall zone] *********************************************************************************************************
+2026-11-29 18:49:27,025 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:27,047 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent rich rules in the firewall zone] *******************************************************************************************************
+2026-11-29 18:49:28,427 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:28,515 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime source assignments in the firewall zone] *************************************************************************************************
+2026-11-29 18:49:29,658 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:29,673 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent source assignments in the firewall zone] ***********************************************************************************************
+2026-11-29 18:49:30,862 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:30,877 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Collect current firewall-zone configuration] **********************************************************************************************************
+2026-11-29 18:49:30,989 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:31,003 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Remove unapproved firewall services] ******************************************************************************************************************
+2026-11-29 18:49:31,079 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:49:31,094 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Remove unapproved firewall ports] *********************************************************************************************************************
+2026-11-29 18:49:31,167 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:49:31,182 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Remove unapproved firewall protocols] *****************************************************************************************************************
+2026-11-29 18:49:31,211 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:49:31,227 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Remove unapproved firewall rich rules] ****************************************************************************************************************
+2026-11-29 18:49:31,305 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:49:31,319 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Remove source-based zone assignments] *****************************************************************************************************************
+2026-11-29 18:49:31,353 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:49:31,368 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Remove managed IP forwarding override on router hosts] ************************************************************************************************
+2026-11-29 18:49:31,452 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:49:31,470 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Apply persistent kernel and network protections] ******************************************************************************************************
+2026-11-29 18:49:32,635 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.ip_forward', 'value': '0'})
+2026-11-29 18:49:33,358 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.accept_redirects', 'value': '0'})
+2026-11-29 18:49:34,137 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.accept_redirects', 'value': '0'})
+2026-11-29 18:49:34,859 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.send_redirects', 'value': '0'})
+2026-11-29 18:49:35,574 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.send_redirects', 'value': '0'})
+2026-11-29 18:49:36,298 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.accept_source_route', 'value': '0'})
+2026-11-29 18:49:37,008 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.accept_source_route', 'value': '0'})
+2026-11-29 18:49:37,717 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.log_martians', 'value': '1'})
+2026-11-29 18:49:38,425 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.log_martians', 'value': '1'})
+2026-11-29 18:49:39,150 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.rp_filter', 'value': '1'})
+2026-11-29 18:49:39,953 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.rp_filter', 'value': '1'})
+2026-11-29 18:49:40,676 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.tcp_syncookies', 'value': '1'})
+2026-11-29 18:49:41,397 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'kernel.randomize_va_space', 'value': '2'})
+2026-11-29 18:49:42,099 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'kernel.dmesg_restrict', 'value': '1'})
+2026-11-29 18:49:42,121 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Configure SELinux enforcing mode and targeted policy] *************************************************************************************************
+2026-11-29 18:49:43,847 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:43,869 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Require a reboot before continuing if SELinux changes need one] ***************************************************************************************
+2026-11-29 18:49:43,917 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:49:43,932 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read the active SELinux mode] *************************************************************************************************************************
+2026-11-29 18:49:44,724 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:44,740 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read SELinux policy and persistent configuration] *****************************************************************************************************
+2026-11-29 18:49:45,529 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:45,545 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read persistent SELinux settings] *********************************************************************************************************************
+2026-11-29 18:49:46,307 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:46,322 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert SELinux is enforcing with the targeted policy] *************************************************************************************************
+2026-11-29 18:49:46,429 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:49:46,444 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Install auditd] ***************************************************************************************************************************************
+2026-11-29 18:49:47,981 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:47,996 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Configure bounded audit log rotation] *****************************************************************************************************************
+2026-11-29 18:49:48,786 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'log_file', 'value': '/var/log/audit/audit.log'})
+2026-11-29 18:49:49,501 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'max_log_file', 'value': '50'})
+2026-11-29 18:49:50,195 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'num_logs', 'value': '10'})
+2026-11-29 18:49:50,906 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'max_log_file_action', 'value': 'ROTATE'})
+2026-11-29 18:49:50,926 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Enable and start auditd] ******************************************************************************************************************************
+2026-11-29 18:49:53,500 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:53,514 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Reload auditd configuration when rotation settings change] ********************************************************************************************
+2026-11-29 18:49:53,550 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:49:53,565 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Enable audit logging for pam_faillock failures] *******************************************************************************************************
+2026-11-29 18:49:54,327 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:54,342 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Ensure the persistent audit rules directory exists] ***************************************************************************************************
+2026-11-29 18:49:55,099 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:55,119 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Install persistent hardening audit rules] *************************************************************************************************************
+2026-11-29 18:49:56,469 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:56,483 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Load persistent audit rules] **************************************************************************************************************************
+2026-11-29 18:49:56,514 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:49:56,530 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert audit-rule reload succeeded or reported existing rules] ****************************************************************************************
+2026-11-29 18:49:56,566 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:49:56,582 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Verify failed-login auditing is enabled] **************************************************************************************************************
+2026-11-29 18:49:57,326 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:57,341 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert pam_faillock audits failed logins] *************************************************************************************************************
+2026-11-29 18:49:57,385 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:49:57,400 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Verify the audit subsystem is enabled] ****************************************************************************************************************
+2026-11-29 18:49:58,159 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:58,174 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert kernel auditing is enabled] ********************************************************************************************************************
+2026-11-29 18:49:58,219 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:49:58,238 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Install system logging and rotation packages] *********************************************************************************************************
+2026-11-29 18:49:59,821 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:49:59,835 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Enable and start rsyslog] *****************************************************************************************************************************
+2026-11-29 18:50:00,862 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:00,876 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Enable and start the logrotate timer] *****************************************************************************************************************
+2026-11-29 18:50:01,909 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:01,923 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Remove obsolete duplicate syslog rotation configuration] **********************************************************************************************
+2026-11-29 18:50:02,722 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:02,738 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Ensure persistent journal storage exists] *************************************************************************************************************
+2026-11-29 18:50:03,511 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:03,531 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Ensure the journald configuration directory exists] ***************************************************************************************************
+2026-11-29 18:50:04,274 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:04,289 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Ensure persistent journal storage has the correct SELinux context] ************************************************************************************
+2026-11-29 18:50:05,042 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:05,058 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Configure persistent journald storage and limits] *****************************************************************************************************
+2026-11-29 18:50:06,388 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:06,404 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Restart journald when its configuration changes] ******************************************************************************************************
+2026-11-29 18:50:06,462 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:50:06,478 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Flush runtime journal entries to persistent storage] **************************************************************************************************
+2026-11-29 18:50:07,244 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:07,260 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Enable logging of denied unicast traffic by firewalld] ************************************************************************************************
+2026-11-29 18:50:08,021 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:08,035 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Apply firewalld logging configuration] ****************************************************************************************************************
+2026-11-29 18:50:08,073 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:50:08,091 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Validate the rsyslog configuration] *******************************************************************************************************************
+2026-11-29 18:50:08,891 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:08,907 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Verify authentication and system logs are routed to persistent files] *********************************************************************************
+2026-11-29 18:50:09,682 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'authentication', 'pattern': '^[[:space:]]*authpriv\\.\\*[[:space:]]+(/var/log/secure([[:space:]]|$)|action\\(type="omfile"[[:space:]]+file="/var/log/secure"\\))'})
+2026-11-29 18:50:10,381 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'system', 'pattern': '^[[:space:]]*\\*\\.info;mail\\.none;authpriv\\.none;cron\\.none[[:space:]]+(/var/log/messages([[:space:]]|$)|action\\(type="omfile"[[:space:]]+file="/var/log/messages"\\))'})
+2026-11-29 18:50:10,398 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert authentication and system log routes exist] ****************************************************************************************************
+2026-11-29 18:50:10,466 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 0, 'cmd': ['grep', '-R', '-qE', '^[[:space:]]*authpriv\\.\\*[[:space:]]+(/var/log/secure([[:space:]]|$)|action\\(type="omfile"[[:space:]]+file="/var/log/secure"\\))', '/etc/rsyslog.conf', '/etc/rsyslog.d'], 'start': '2026-11-29 18:50:10.344818', 'end': '2026-11-29 18:50:10.350515', 'delta': '0:00:00.005697', 'msg': '', 'invocation': {'module_args': {'argv': ['grep', '-R', '-qE', '^[[:space:]]*authpriv\\.\\*[[:space:]]+(/var/log/secure([[:space:]]|$)|action\\(type="omfile"[[:space:]]+file="/var/log/secure"\\))', '/etc/rsyslog.conf', '/etc/rsyslog.d'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'authentication', 'pattern': '^[[:space:]]*authpriv\\.\\*[[:space:]]+(/var/log/secure([[:space:]]|$)|action\\(type="omfile"[[:space:]]+file="/var/log/secure"\\))'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "grep",
+            "-R",
+            "-qE",
+            "^[[:space:]]*authpriv\\.\\*[[:space:]]+(/var/log/secure([[:space:]]|$)|action\\(type=\"omfile\"[[:space:]]+file=\"/var/log/secure\"\\))",
+            "/etc/rsyslog.conf",
+            "/etc/rsyslog.d"
+        ],
+        "delta": "0:00:00.005697",
+        "end": "2026-11-29 18:50:10.350515",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "grep",
+                    "-R",
+                    "-qE",
+                    "^[[:space:]]*authpriv\\.\\*[[:space:]]+(/var/log/secure([[:space:]]|$)|action\\(type=\"omfile\"[[:space:]]+file=\"/var/log/secure\"\\))",
+                    "/etc/rsyslog.conf",
+                    "/etc/rsyslog.d"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "authentication",
+            "pattern": "^[[:space:]]*authpriv\\.\\*[[:space:]]+(/var/log/secure([[:space:]]|$)|action\\(type=\"omfile\"[[:space:]]+file=\"/var/log/secure\"\\))"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:50:10.344818",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:10,476 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 0, 'cmd': ['grep', '-R', '-qE', '^[[:space:]]*\\*\\.info;mail\\.none;authpriv\\.none;cron\\.none[[:space:]]+(/var/log/messages([[:space:]]|$)|action\\(type="omfile"[[:space:]]+file="/var/log/messages"\\))', '/etc/rsyslog.conf', '/etc/rsyslog.d'], 'start': '2026-11-29 18:50:11.097007', 'end': '2026-11-29 18:50:11.102870', 'delta': '0:00:00.005863', 'msg': '', 'invocation': {'module_args': {'argv': ['grep', '-R', '-qE', '^[[:space:]]*\\*\\.info;mail\\.none;authpriv\\.none;cron\\.none[[:space:]]+(/var/log/messages([[:space:]]|$)|action\\(type="omfile"[[:space:]]+file="/var/log/messages"\\))', '/etc/rsyslog.conf', '/etc/rsyslog.d'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'system', 'pattern': '^[[:space:]]*\\*\\.info;mail\\.none;authpriv\\.none;cron\\.none[[:space:]]+(/var/log/messages([[:space:]]|$)|action\\(type="omfile"[[:space:]]+file="/var/log/messages"\\))'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "grep",
+            "-R",
+            "-qE",
+            "^[[:space:]]*\\*\\.info;mail\\.none;authpriv\\.none;cron\\.none[[:space:]]+(/var/log/messages([[:space:]]|$)|action\\(type=\"omfile\"[[:space:]]+file=\"/var/log/messages\"\\))",
+            "/etc/rsyslog.conf",
+            "/etc/rsyslog.d"
+        ],
+        "delta": "0:00:00.005863",
+        "end": "2026-11-29 18:50:11.102870",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "grep",
+                    "-R",
+                    "-qE",
+                    "^[[:space:]]*\\*\\.info;mail\\.none;authpriv\\.none;cron\\.none[[:space:]]+(/var/log/messages([[:space:]]|$)|action\\(type=\"omfile\"[[:space:]]+file=\"/var/log/messages\"\\))",
+                    "/etc/rsyslog.conf",
+                    "/etc/rsyslog.d"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "system",
+            "pattern": "^[[:space:]]*\\*\\.info;mail\\.none;authpriv\\.none;cron\\.none[[:space:]]+(/var/log/messages([[:space:]]|$)|action\\(type=\"omfile\"[[:space:]]+file=\"/var/log/messages\"\\))"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:50:11.097007",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:10,496 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Verify system and authentication logs have logrotate rules] *******************************************************************************************
+2026-11-29 18:50:11,256 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'system', 'pattern': '^[[:space:]]*/var/log/messages([[:space:]]|$)'})
+2026-11-29 18:50:11,966 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'authentication', 'pattern': '^[[:space:]]*/var/log/secure([[:space:]]|$)'})
+2026-11-29 18:50:11,984 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert system and authentication logs are rotated] ****************************************************************************************************
+2026-11-29 18:50:12,060 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 0, 'cmd': ['grep', '-qE', '^[[:space:]]*/var/log/messages([[:space:]]|$)', '/etc/logrotate.d/rsyslog'], 'start': '2026-11-29 18:50:12.002080', 'end': '2026-11-29 18:50:12.007142', 'delta': '0:00:00.005062', 'msg': '', 'invocation': {'module_args': {'argv': ['grep', '-qE', '^[[:space:]]*/var/log/messages([[:space:]]|$)', '/etc/logrotate.d/rsyslog'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'system', 'pattern': '^[[:space:]]*/var/log/messages([[:space:]]|$)'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "grep",
+            "-qE",
+            "^[[:space:]]*/var/log/messages([[:space:]]|$)",
+            "/etc/logrotate.d/rsyslog"
+        ],
+        "delta": "0:00:00.005062",
+        "end": "2026-11-29 18:50:12.007142",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "grep",
+                    "-qE",
+                    "^[[:space:]]*/var/log/messages([[:space:]]|$)",
+                    "/etc/logrotate.d/rsyslog"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "system",
+            "pattern": "^[[:space:]]*/var/log/messages([[:space:]]|$)"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:50:12.002080",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:12,070 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 0, 'cmd': ['grep', '-qE', '^[[:space:]]*/var/log/secure([[:space:]]|$)', '/etc/logrotate.d/rsyslog'], 'start': '2026-11-29 18:50:12.752956', 'end': '2026-11-29 18:50:12.758483', 'delta': '0:00:00.005527', 'msg': '', 'invocation': {'module_args': {'argv': ['grep', '-qE', '^[[:space:]]*/var/log/secure([[:space:]]|$)', '/etc/logrotate.d/rsyslog'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'authentication', 'pattern': '^[[:space:]]*/var/log/secure([[:space:]]|$)'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "grep",
+            "-qE",
+            "^[[:space:]]*/var/log/secure([[:space:]]|$)",
+            "/etc/logrotate.d/rsyslog"
+        ],
+        "delta": "0:00:00.005527",
+        "end": "2026-11-29 18:50:12.758483",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "grep",
+                    "-qE",
+                    "^[[:space:]]*/var/log/secure([[:space:]]|$)",
+                    "/etc/logrotate.d/rsyslog"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "authentication",
+            "pattern": "^[[:space:]]*/var/log/secure([[:space:]]|$)"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:50:12.752956",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:12,096 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Validate logrotate configuration] *********************************************************************************************************************
+2026-11-29 18:50:12,909 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:12,923 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read effective SSH logging settings] ******************************************************************************************************************
+2026-11-29 18:50:13,693 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:13,711 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Verify SSH authentication events use the protected auth log] ******************************************************************************************
+2026-11-29 18:50:13,809 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:13,825 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Verify firewalld logs denied unicast traffic] *********************************************************************************************************
+2026-11-29 18:50:14,978 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:14,995 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert firewalld denied-traffic logging is active] ****************************************************************************************************
+2026-11-29 18:50:15,044 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:15,060 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Verify audit log rotation settings] *******************************************************************************************************************
+2026-11-29 18:50:15,836 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=^[[:space:]]*log_file[[:space:]]*=[[:space:]]*/var/log/audit/audit\.log[[:space:]]*$)
+2026-11-29 18:50:16,539 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=^[[:space:]]*max_log_file[[:space:]]*=[[:space:]]*50[[:space:]]*$)
+2026-11-29 18:50:17,242 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=^[[:space:]]*num_logs[[:space:]]*=[[:space:]]*10[[:space:]]*$)
+2026-11-29 18:50:17,949 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=^[[:space:]]*max_log_file_action[[:space:]]*=[[:space:]]*ROTATE[[:space:]]*$)
+2026-11-29 18:50:17,968 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert audit events are stored and rotated] ***********************************************************************************************************
+2026-11-29 18:50:18,044 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 0, 'cmd': ['grep', '-qE', '^[[:space:]]*log_file[[:space:]]*=[[:space:]]*/var/log/audit/audit\\.log[[:space:]]*$', '/etc/audit/auditd.conf'], 'start': '2026-11-29 18:50:16.796537', 'end': '2026-11-29 18:50:16.802266', 'delta': '0:00:00.005729', 'msg': '', 'invocation': {'module_args': {'argv': ['grep', '-qE', '^[[:space:]]*log_file[[:space:]]*=[[:space:]]*/var/log/audit/audit\\.log[[:space:]]*$', '/etc/audit/auditd.conf'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': '^[[:space:]]*log_file[[:space:]]*=[[:space:]]*/var/log/audit/audit\\.log[[:space:]]*$', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "grep",
+            "-qE",
+            "^[[:space:]]*log_file[[:space:]]*=[[:space:]]*/var/log/audit/audit\\.log[[:space:]]*$",
+            "/etc/audit/auditd.conf"
+        ],
+        "delta": "0:00:00.005729",
+        "end": "2026-11-29 18:50:16.802266",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "grep",
+                    "-qE",
+                    "^[[:space:]]*log_file[[:space:]]*=[[:space:]]*/var/log/audit/audit\\.log[[:space:]]*$",
+                    "/etc/audit/auditd.conf"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "^[[:space:]]*log_file[[:space:]]*=[[:space:]]*/var/log/audit/audit\\.log[[:space:]]*$",
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:50:16.796537",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:18,056 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 0, 'cmd': ['grep', '-qE', '^[[:space:]]*max_log_file[[:space:]]*=[[:space:]]*50[[:space:]]*$', '/etc/audit/auditd.conf'], 'start': '2026-11-29 18:50:17.537743', 'end': '2026-11-29 18:50:17.543262', 'delta': '0:00:00.005519', 'msg': '', 'invocation': {'module_args': {'argv': ['grep', '-qE', '^[[:space:]]*max_log_file[[:space:]]*=[[:space:]]*50[[:space:]]*$', '/etc/audit/auditd.conf'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': '^[[:space:]]*max_log_file[[:space:]]*=[[:space:]]*50[[:space:]]*$', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "grep",
+            "-qE",
+            "^[[:space:]]*max_log_file[[:space:]]*=[[:space:]]*50[[:space:]]*$",
+            "/etc/audit/auditd.conf"
+        ],
+        "delta": "0:00:00.005519",
+        "end": "2026-11-29 18:50:17.543262",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "grep",
+                    "-qE",
+                    "^[[:space:]]*max_log_file[[:space:]]*=[[:space:]]*50[[:space:]]*$",
+                    "/etc/audit/auditd.conf"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "^[[:space:]]*max_log_file[[:space:]]*=[[:space:]]*50[[:space:]]*$",
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:50:17.537743",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:18,070 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 0, 'cmd': ['grep', '-qE', '^[[:space:]]*num_logs[[:space:]]*=[[:space:]]*10[[:space:]]*$', '/etc/audit/auditd.conf'], 'start': '2026-11-29 18:50:18.273343', 'end': '2026-11-29 18:50:18.278786', 'delta': '0:00:00.005443', 'msg': '', 'invocation': {'module_args': {'argv': ['grep', '-qE', '^[[:space:]]*num_logs[[:space:]]*=[[:space:]]*10[[:space:]]*$', '/etc/audit/auditd.conf'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': '^[[:space:]]*num_logs[[:space:]]*=[[:space:]]*10[[:space:]]*$', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "grep",
+            "-qE",
+            "^[[:space:]]*num_logs[[:space:]]*=[[:space:]]*10[[:space:]]*$",
+            "/etc/audit/auditd.conf"
+        ],
+        "delta": "0:00:00.005443",
+        "end": "2026-11-29 18:50:18.278786",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "grep",
+                    "-qE",
+                    "^[[:space:]]*num_logs[[:space:]]*=[[:space:]]*10[[:space:]]*$",
+                    "/etc/audit/auditd.conf"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "^[[:space:]]*num_logs[[:space:]]*=[[:space:]]*10[[:space:]]*$",
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:50:18.273343",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:18,083 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 0, 'cmd': ['grep', '-qE', '^[[:space:]]*max_log_file_action[[:space:]]*=[[:space:]]*ROTATE[[:space:]]*$', '/etc/audit/auditd.conf'], 'start': '2026-11-29 18:50:19.017593', 'end': '2026-11-29 18:50:19.023189', 'delta': '0:00:00.005596', 'msg': '', 'invocation': {'module_args': {'argv': ['grep', '-qE', '^[[:space:]]*max_log_file_action[[:space:]]*=[[:space:]]*ROTATE[[:space:]]*$', '/etc/audit/auditd.conf'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': '^[[:space:]]*max_log_file_action[[:space:]]*=[[:space:]]*ROTATE[[:space:]]*$', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "grep",
+            "-qE",
+            "^[[:space:]]*max_log_file_action[[:space:]]*=[[:space:]]*ROTATE[[:space:]]*$",
+            "/etc/audit/auditd.conf"
+        ],
+        "delta": "0:00:00.005596",
+        "end": "2026-11-29 18:50:19.023189",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "grep",
+                    "-qE",
+                    "^[[:space:]]*max_log_file_action[[:space:]]*=[[:space:]]*ROTATE[[:space:]]*$",
+                    "/etc/audit/auditd.conf"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "^[[:space:]]*max_log_file_action[[:space:]]*=[[:space:]]*ROTATE[[:space:]]*$",
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:50:19.017593",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:18,101 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Verify the persistent journal directory exists] *******************************************************************************************************
+2026-11-29 18:50:18,874 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:18,889 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert journald stores bounded logs persistently] *****************************************************************************************************
+2026-11-29 18:50:18,954 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:18,974 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read local account records] ***************************************************************************************************************************
+2026-11-29 18:50:19,752 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:19,767 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Confirm the SSH administrator exists locally] *********************************************************************************************************
+2026-11-29 18:50:19,821 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:19,836 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Set ownership and mode on core account files] *********************************************************************************************************
+2026-11-29 18:50:20,647 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'path': '/etc/passwd', 'mode': '0644'})
+2026-11-29 18:50:21,377 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'path': '/etc/group', 'mode': '0644'})
+2026-11-29 18:50:22,094 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'path': '/etc/shadow', 'mode': '0000'})
+2026-11-29 18:50:22,806 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'path': '/etc/gshadow', 'mode': '0000'})
+2026-11-29 18:50:23,550 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'path': '/etc/ssh/sshd_config', 'mode': '0600'})
+2026-11-29 18:50:23,580 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Secure the admin user's .ssh directory] ***************************************************************************************************************
+2026-11-29 18:50:24,378 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:24,395 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Secure the admin user's authorized_keys file] *********************************************************************************************************
+2026-11-29 18:50:26,677 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:26,694 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Restrict non-system home directories] *****************************************************************************************************************
+2026-11-29 18:50:26,801 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'root', 'value': ['x', '0', '0', 'Super User', '/root', '/bin/bash']}) 
+2026-11-29 18:50:26,810 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'bin', 'value': ['x', '1', '1', 'bin', '/bin', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:26,818 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'daemon', 'value': ['x', '2', '2', 'daemon', '/sbin', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:26,826 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'adm', 'value': ['x', '3', '4', 'adm', '/var/adm', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:26,835 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'lp', 'value': ['x', '4', '7', 'lp', '/var/spool/lpd', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:26,843 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sync', 'value': ['x', '5', '0', 'sync', '/sbin', '/bin/sync']}) 
+2026-11-29 18:50:26,851 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'shutdown', 'value': ['x', '6', '0', 'shutdown', '/sbin', '/sbin/shutdown']}) 
+2026-11-29 18:50:26,860 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'halt', 'value': ['x', '7', '0', 'halt', '/sbin', '/sbin/halt']}) 
+2026-11-29 18:50:26,871 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'mail', 'value': ['x', '8', '12', 'mail', '/var/spool/mail', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:26,879 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'operator', 'value': ['x', '11', '0', 'operator', '/root', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:26,887 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'games', 'value': ['x', '12', '100', 'games', '/usr/games', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:26,895 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'ftp', 'value': ['x', '14', '50', 'FTP User', '/var/ftp', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:26,905 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'nobody', 'value': ['x', '65534', '65534', 'Kernel Overflow User', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:26,915 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'tss', 'value': ['x', '59', '59', 'Account used for TPM access', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:26,924 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'systemd-oom', 'value': ['x', '999', '999', 'systemd Userspace OOM Killer', '/', '/sbin/nologin']}) 
+2026-11-29 18:50:26,935 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'dbus', 'value': ['x', '81', '81', 'System Message Bus', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:26,947 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'polkitd', 'value': ['x', '114', '114', 'User for polkitd', '/', '/sbin/nologin']}) 
+2026-11-29 18:50:26,958 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sssd', 'value': ['x', '998', '997', 'User for sssd', '/run/sssd', '/sbin/nologin']}) 
+2026-11-29 18:50:26,967 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sshd', 'value': ['x', '74', '74', 'Privilege-separated SSH', '/usr/share/empty.sshd', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:26,977 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'chrony', 'value': ['x', '997', '996', 'chrony system user', '/var/lib/chrony', '/sbin/nologin']}) 
+2026-11-29 18:50:26,986 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'systemd-coredump', 'value': ['x', '994', '994', 'systemd Core Dumper', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:27,843 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'kjohnson', 'value': ['x', '1000', '1000', 'Kristine Johnson', '/home/kjohnson', '/bin/bash']})
+2026-11-29 18:50:27,851 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'apache', 'value': ['x', '48', '48', 'Apache', '/usr/share/httpd', '/sbin/nologin']}) 
+2026-11-29 18:50:27,860 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'mysql', 'value': ['x', '27', '27', 'MySQL Server', '/var/lib/mysql', '/sbin/nologin']}) 
+2026-11-29 18:50:27,868 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'nginx', 'value': ['x', '993', '993', 'Nginx web server', '/var/lib/nginx', '/sbin/nologin']}) 
+2026-11-29 18:50:27,877 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'geoclue', 'value': ['x', '992', '992', 'User for geoclue', '/var/lib/geoclue', '/sbin/nologin']}) 
+2026-11-29 18:50:27,886 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'rtkit', 'value': ['x', '172', '172', 'RealtimeKit', '/', '/sbin/nologin']}) 
+2026-11-29 18:50:27,894 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'pipewire', 'value': ['x', '991', '991', 'PipeWire System Daemon', '/run/pipewire', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:27,904 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'wordpress', 'value': ['x', '990', '1001', 'Wordpress system user', '/var/www/wordpress', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:27,930 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Bind MariaDB to localhost only] ***********************************************************************************************************************
+2026-11-29 18:50:28,016 p=52125 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:50:28,034 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read local accounts for standalone validation] ********************************************************************************************************
+2026-11-29 18:50:28,803 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:28,819 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert the configured SSH administrator exists locally] ***********************************************************************************************
+2026-11-29 18:50:28,869 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:28,886 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Calculate approved firewall services for standalone validation] ***************************************************************************************
+2026-11-29 18:50:28,981 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:28,996 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Check whether automatic security updates are enabled] *************************************************************************************************
+2026-11-29 18:50:29,818 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:29,832 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Check whether the automatic update timer is active] ***************************************************************************************************
+2026-11-29 18:50:30,615 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:30,629 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Check automatic update policy] ************************************************************************************************************************
+2026-11-29 18:50:31,404 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:31,422 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert automatic security updates are enabled] ********************************************************************************************************
+2026-11-29 18:50:31,478 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:31,500 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Check whether firewalld is active] ********************************************************************************************************************
+2026-11-29 18:50:32,289 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:32,305 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Check whether firewalld is enabled] *******************************************************************************************************************
+2026-11-29 18:50:33,104 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:33,120 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert firewalld is active] ***************************************************************************************************************************
+2026-11-29 18:50:33,171 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:33,188 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime firewall services for validation] ********************************************************************************************************
+2026-11-29 18:50:34,366 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:34,381 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent firewall services for validation] ******************************************************************************************************
+2026-11-29 18:50:35,564 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:35,580 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime firewall ports for validation] ***********************************************************************************************************
+2026-11-29 18:50:36,823 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:36,876 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent firewall ports for validation] *********************************************************************************************************
+2026-11-29 18:50:39,183 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:39,226 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime firewall rich rules for validation] ******************************************************************************************************
+2026-11-29 18:50:40,489 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:40,505 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent firewall rich rules for validation] ****************************************************************************************************
+2026-11-29 18:50:41,718 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:41,735 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime firewall zone target] ********************************************************************************************************************
+2026-11-29 18:50:42,951 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:42,966 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent firewall zone target] ******************************************************************************************************************
+2026-11-29 18:50:44,144 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:44,160 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime interfaces assigned to the firewall zone] ************************************************************************************************
+2026-11-29 18:50:45,410 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:45,431 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent interfaces assigned to the firewall zone] **********************************************************************************************
+2026-11-29 18:50:46,603 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:46,621 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime source assignments for the firewall zone] ************************************************************************************************
+2026-11-29 18:50:47,808 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:47,824 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent source assignments for the firewall zone] **********************************************************************************************
+2026-11-29 18:50:48,996 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:49,011 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert runtime firewall services match the approved list] *********************************************************************************************
+2026-11-29 18:50:49,180 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:49,195 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert permanent firewall services match the approved list] *******************************************************************************************
+2026-11-29 18:50:49,292 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:49,307 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert runtime firewall ports match the approved list] ************************************************************************************************
+2026-11-29 18:50:49,418 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:49,435 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert permanent firewall ports match the approved list] **********************************************************************************************
+2026-11-29 18:50:49,540 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:49,554 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert firewall permits SSH only from the management network] *****************************************************************************************
+2026-11-29 18:50:49,607 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:49,622 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert runtime firewall zone drops unapproved traffic] ************************************************************************************************
+2026-11-29 18:50:49,763 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:49,779 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert permanent firewall zone drops unapproved traffic] **********************************************************************************************
+2026-11-29 18:50:49,882 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:49,896 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert the expected interface is assigned to the firewall zone] ***************************************************************************************
+2026-11-29 18:50:49,987 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:50,003 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert the firewall zone has no source-based assignments] *********************************************************************************************
+2026-11-29 18:50:50,126 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:50,147 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Validate the effective SSH configuration syntax] ******************************************************************************************************
+2026-11-29 18:50:50,944 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:50,960 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert SSH configuration passes validation] ***********************************************************************************************************
+2026-11-29 18:50:51,005 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:51,021 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read effective SSH security settings] *****************************************************************************************************************
+2026-11-29 18:50:51,792 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:50:51,808 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert root SSH login is disabled] ********************************************************************************************************************
+2026-11-29 18:50:51,858 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:51,873 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert SSH password authentication is disabled] *******************************************************************************************************
+2026-11-29 18:50:51,920 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:51,936 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert remaining SSH access protections are active] ***************************************************************************************************
+2026-11-29 18:50:52,054 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:52,077 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Inspect sensitive file ownership and permissions] *****************************************************************************************************
+2026-11-29 18:50:52,899 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'path': '/etc/passwd', 'owner': 'root', 'group': 'root', 'mode': '0644'})
+2026-11-29 18:50:53,618 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'path': '/etc/group', 'owner': 'root', 'group': 'root', 'mode': '0644'})
+2026-11-29 18:50:54,348 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'path': '/etc/shadow', 'owner': 'root', 'group': 'root', 'mode': '0000'})
+2026-11-29 18:50:55,071 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'path': '/etc/gshadow', 'owner': 'root', 'group': 'root', 'mode': '0000'})
+2026-11-29 18:50:55,799 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'path': '/etc/ssh/sshd_config', 'owner': 'root', 'group': 'root', 'mode': '0600'})
+2026-11-29 18:50:56,532 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'path': '/home/kjohnson/.ssh', 'owner': 'kjohnson', 'group': 'kjohnson', 'mode': '0700'})
+2026-11-29 18:50:57,266 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'path': '/home/kjohnson/.ssh/authorized_keys', 'owner': 'kjohnson', 'group': 'kjohnson', 'mode': '0600'})
+2026-11-29 18:50:57,290 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert sensitive files have the required ownership and permissions] ***********************************************************************************
+2026-11-29 18:50:57,390 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stat': {'exists': True, 'path': '/etc/passwd', 'mode': '0644', 'isdir': False, 'ischr': False, 'isblk': False, 'isreg': True, 'isfifo': False, 'islnk': False, 'issock': False, 'uid': 0, 'gid': 0, 'size': 1566, 'inode': 402813240, 'dev': 64768, 'nlink': 1, 'atime': 1795971661.2701266, 'mtime': 1791768414.3293505, 'ctime': 1791768414.3313677, 'wusr': True, 'rusr': True, 'xusr': False, 'wgrp': False, 'rgrp': True, 'xgrp': False, 'woth': False, 'roth': True, 'xoth': False, 'isuid': False, 'isgid': False, 'blocks': 8, 'block_size': 4096, 'device_type': 0, 'readable': True, 'writeable': True, 'executable': False, 'pw_name': 'root', 'gr_name': 'root', 'checksum': '901b29bc5bf37ae322164d0cc8a6c9fb983cf667', 'mimetype': 'text/plain', 'charset': 'us-ascii', 'version': '508083720', 'attributes': [], 'attr_flags': ''}, 'invocation': {'module_args': {'path': '/etc/passwd', 'follow': False, 'get_checksum': True, 'get_mime': True, 'get_attributes': True, 'checksum_algorithm': 'sha1'}}, 'failed': False, 'item': {'path': '/etc/passwd', 'owner': 'root', 'group': 'root', 'mode': '0644'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "failed": false,
+        "invocation": {
+            "module_args": {
+                "checksum_algorithm": "sha1",
+                "follow": false,
+                "get_attributes": true,
+                "get_checksum": true,
+                "get_mime": true,
+                "path": "/etc/passwd"
+            }
+        },
+        "item": {
+            "group": "root",
+            "mode": "0644",
+            "owner": "root",
+            "path": "/etc/passwd"
+        },
+        "stat": {
+            "atime": 1795971661.2701266,
+            "attr_flags": "",
+            "attributes": [],
+            "block_size": 4096,
+            "blocks": 8,
+            "charset": "us-ascii",
+            "checksum": "901b29bc5bf37ae322164d0cc8a6c9fb983cf667",
+            "ctime": 1791768414.3313677,
+            "dev": 64768,
+            "device_type": 0,
+            "executable": false,
+            "exists": true,
+            "gid": 0,
+            "gr_name": "root",
+            "inode": 402813240,
+            "isblk": false,
+            "ischr": false,
+            "isdir": false,
+            "isfifo": false,
+            "isgid": false,
+            "islnk": false,
+            "isreg": true,
+            "issock": false,
+            "isuid": false,
+            "mimetype": "text/plain",
+            "mode": "0644",
+            "mtime": 1791768414.3293505,
+            "nlink": 1,
+            "path": "/etc/passwd",
+            "pw_name": "root",
+            "readable": true,
+            "rgrp": true,
+            "roth": true,
+            "rusr": true,
+            "size": 1566,
+            "uid": 0,
+            "version": "508083720",
+            "wgrp": false,
+            "woth": false,
+            "writeable": true,
+            "wusr": true,
+            "xgrp": false,
+            "xoth": false,
+            "xusr": false
+        }
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:57,413 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stat': {'exists': True, 'path': '/etc/group', 'mode': '0644', 'isdir': False, 'ischr': False, 'isblk': False, 'isreg': True, 'isfifo': False, 'islnk': False, 'issock': False, 'uid': 0, 'gid': 0, 'size': 685, 'inode': 402697011, 'dev': 64768, 'nlink': 1, 'atime': 1795985695.3684485, 'mtime': 1795810041.4885774, 'ctime': 1795810041.490059, 'wusr': True, 'rusr': True, 'xusr': False, 'wgrp': False, 'rgrp': True, 'xgrp': False, 'woth': False, 'roth': True, 'xoth': False, 'isuid': False, 'isgid': False, 'blocks': 8, 'block_size': 4096, 'device_type': 0, 'readable': True, 'writeable': True, 'executable': False, 'pw_name': 'root', 'gr_name': 'root', 'checksum': '5a6f8abe5b1378ea0c4c15e63481ca6b09a6f709', 'mimetype': 'text/plain', 'charset': 'us-ascii', 'version': '806346648', 'attributes': [], 'attr_flags': ''}, 'invocation': {'module_args': {'path': '/etc/group', 'follow': False, 'get_checksum': True, 'get_mime': True, 'get_attributes': True, 'checksum_algorithm': 'sha1'}}, 'failed': False, 'item': {'path': '/etc/group', 'owner': 'root', 'group': 'root', 'mode': '0644'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "failed": false,
+        "invocation": {
+            "module_args": {
+                "checksum_algorithm": "sha1",
+                "follow": false,
+                "get_attributes": true,
+                "get_checksum": true,
+                "get_mime": true,
+                "path": "/etc/group"
+            }
+        },
+        "item": {
+            "group": "root",
+            "mode": "0644",
+            "owner": "root",
+            "path": "/etc/group"
+        },
+        "stat": {
+            "atime": 1795985695.3684485,
+            "attr_flags": "",
+            "attributes": [],
+            "block_size": 4096,
+            "blocks": 8,
+            "charset": "us-ascii",
+            "checksum": "5a6f8abe5b1378ea0c4c15e63481ca6b09a6f709",
+            "ctime": 1795810041.490059,
+            "dev": 64768,
+            "device_type": 0,
+            "executable": false,
+            "exists": true,
+            "gid": 0,
+            "gr_name": "root",
+            "inode": 402697011,
+            "isblk": false,
+            "ischr": false,
+            "isdir": false,
+            "isfifo": false,
+            "isgid": false,
+            "islnk": false,
+            "isreg": true,
+            "issock": false,
+            "isuid": false,
+            "mimetype": "text/plain",
+            "mode": "0644",
+            "mtime": 1795810041.4885774,
+            "nlink": 1,
+            "path": "/etc/group",
+            "pw_name": "root",
+            "readable": true,
+            "rgrp": true,
+            "roth": true,
+            "rusr": true,
+            "size": 685,
+            "uid": 0,
+            "version": "806346648",
+            "wgrp": false,
+            "woth": false,
+            "writeable": true,
+            "wusr": true,
+            "xgrp": false,
+            "xoth": false,
+            "xusr": false
+        }
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:57,436 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stat': {'exists': True, 'path': '/etc/shadow', 'mode': '0000', 'isdir': False, 'ischr': False, 'isblk': False, 'isreg': True, 'isfifo': False, 'islnk': False, 'issock': False, 'uid': 0, 'gid': 0, 'size': 845, 'inode': 402654505, 'dev': 64768, 'nlink': 1, 'atime': 1795995086.8256035, 'mtime': 1795456457.9544773, 'ctime': 1795812459.4336421, 'wusr': False, 'rusr': False, 'xusr': False, 'wgrp': False, 'rgrp': False, 'xgrp': False, 'woth': False, 'roth': False, 'xoth': False, 'isuid': False, 'isgid': False, 'blocks': 8, 'block_size': 4096, 'device_type': 0, 'readable': True, 'writeable': True, 'executable': False, 'pw_name': 'root', 'gr_name': 'root', 'checksum': '3ec522c8685520a1071108350dfcf1653180e535', 'mimetype': 'text/plain', 'charset': 'us-ascii', 'version': '1074646247', 'attributes': [], 'attr_flags': ''}, 'invocation': {'module_args': {'path': '/etc/shadow', 'follow': False, 'get_checksum': True, 'get_mime': True, 'get_attributes': True, 'checksum_algorithm': 'sha1'}}, 'failed': False, 'item': {'path': '/etc/shadow', 'owner': 'root', 'group': 'root', 'mode': '0000'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "failed": false,
+        "invocation": {
+            "module_args": {
+                "checksum_algorithm": "sha1",
+                "follow": false,
+                "get_attributes": true,
+                "get_checksum": true,
+                "get_mime": true,
+                "path": "/etc/shadow"
+            }
+        },
+        "item": {
+            "group": "root",
+            "mode": "0000",
+            "owner": "root",
+            "path": "/etc/shadow"
+        },
+        "stat": {
+            "atime": 1795995086.8256035,
+            "attr_flags": "",
+            "attributes": [],
+            "block_size": 4096,
+            "blocks": 8,
+            "charset": "us-ascii",
+            "checksum": "3ec522c8685520a1071108350dfcf1653180e535",
+            "ctime": 1795812459.4336421,
+            "dev": 64768,
+            "device_type": 0,
+            "executable": false,
+            "exists": true,
+            "gid": 0,
+            "gr_name": "root",
+            "inode": 402654505,
+            "isblk": false,
+            "ischr": false,
+            "isdir": false,
+            "isfifo": false,
+            "isgid": false,
+            "islnk": false,
+            "isreg": true,
+            "issock": false,
+            "isuid": false,
+            "mimetype": "text/plain",
+            "mode": "0000",
+            "mtime": 1795456457.9544773,
+            "nlink": 1,
+            "path": "/etc/shadow",
+            "pw_name": "root",
+            "readable": true,
+            "rgrp": false,
+            "roth": false,
+            "rusr": false,
+            "size": 845,
+            "uid": 0,
+            "version": "1074646247",
+            "wgrp": false,
+            "woth": false,
+            "writeable": true,
+            "wusr": false,
+            "xgrp": false,
+            "xoth": false,
+            "xusr": false
+        }
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:57,463 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stat': {'exists': True, 'path': '/etc/gshadow', 'mode': '0000', 'isdir': False, 'ischr': False, 'isblk': False, 'isreg': True, 'isfifo': False, 'islnk': False, 'issock': False, 'uid': 0, 'gid': 0, 'size': 550, 'inode': 402697007, 'dev': 64768, 'nlink': 1, 'atime': 1795995599.7180326, 'mtime': 1795810041.4935205, 'ctime': 1795812460.1696432, 'wusr': False, 'rusr': False, 'xusr': False, 'wgrp': False, 'rgrp': False, 'xgrp': False, 'woth': False, 'roth': False, 'xoth': False, 'isuid': False, 'isgid': False, 'blocks': 8, 'block_size': 4096, 'device_type': 0, 'readable': True, 'writeable': True, 'executable': False, 'pw_name': 'root', 'gr_name': 'root', 'checksum': '9beceda43d4c90afc053ca23c8e2efa93f5ed0d2', 'mimetype': 'text/plain', 'charset': 'us-ascii', 'version': '2713427092', 'attributes': [], 'attr_flags': ''}, 'invocation': {'module_args': {'path': '/etc/gshadow', 'follow': False, 'get_checksum': True, 'get_mime': True, 'get_attributes': True, 'checksum_algorithm': 'sha1'}}, 'failed': False, 'item': {'path': '/etc/gshadow', 'owner': 'root', 'group': 'root', 'mode': '0000'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "failed": false,
+        "invocation": {
+            "module_args": {
+                "checksum_algorithm": "sha1",
+                "follow": false,
+                "get_attributes": true,
+                "get_checksum": true,
+                "get_mime": true,
+                "path": "/etc/gshadow"
+            }
+        },
+        "item": {
+            "group": "root",
+            "mode": "0000",
+            "owner": "root",
+            "path": "/etc/gshadow"
+        },
+        "stat": {
+            "atime": 1795995599.7180326,
+            "attr_flags": "",
+            "attributes": [],
+            "block_size": 4096,
+            "blocks": 8,
+            "charset": "us-ascii",
+            "checksum": "9beceda43d4c90afc053ca23c8e2efa93f5ed0d2",
+            "ctime": 1795812460.1696432,
+            "dev": 64768,
+            "device_type": 0,
+            "executable": false,
+            "exists": true,
+            "gid": 0,
+            "gr_name": "root",
+            "inode": 402697007,
+            "isblk": false,
+            "ischr": false,
+            "isdir": false,
+            "isfifo": false,
+            "isgid": false,
+            "islnk": false,
+            "isreg": true,
+            "issock": false,
+            "isuid": false,
+            "mimetype": "text/plain",
+            "mode": "0000",
+            "mtime": 1795810041.4935205,
+            "nlink": 1,
+            "path": "/etc/gshadow",
+            "pw_name": "root",
+            "readable": true,
+            "rgrp": false,
+            "roth": false,
+            "rusr": false,
+            "size": 550,
+            "uid": 0,
+            "version": "2713427092",
+            "wgrp": false,
+            "woth": false,
+            "writeable": true,
+            "wusr": false,
+            "xgrp": false,
+            "xoth": false,
+            "xusr": false
+        }
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:57,499 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stat': {'exists': True, 'path': '/etc/ssh/sshd_config', 'mode': '0600', 'isdir': False, 'ischr': False, 'isblk': False, 'isreg': True, 'isfifo': False, 'islnk': False, 'issock': False, 'uid': 0, 'gid': 0, 'size': 3674, 'inode': 469818070, 'dev': 64768, 'nlink': 1, 'atime': 1795995099.606714, 'mtime': 1795392000.0, 'ctime': 1795645920.9494627, 'wusr': True, 'rusr': True, 'xusr': False, 'wgrp': False, 'rgrp': False, 'xgrp': False, 'woth': False, 'roth': False, 'xoth': False, 'isuid': False, 'isgid': False, 'blocks': 8, 'block_size': 4096, 'device_type': 0, 'readable': True, 'writeable': True, 'executable': False, 'pw_name': 'root', 'gr_name': 'root', 'checksum': '09e2e58605a96c68fe298f15afd9372b068e4487', 'mimetype': 'text/plain', 'charset': 'us-ascii', 'version': '2423975931', 'attributes': [], 'attr_flags': ''}, 'invocation': {'module_args': {'path': '/etc/ssh/sshd_config', 'follow': False, 'get_checksum': True, 'get_mime': True, 'get_attributes': True, 'checksum_algorithm': 'sha1'}}, 'failed': False, 'item': {'path': '/etc/ssh/sshd_config', 'owner': 'root', 'group': 'root', 'mode': '0600'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "failed": false,
+        "invocation": {
+            "module_args": {
+                "checksum_algorithm": "sha1",
+                "follow": false,
+                "get_attributes": true,
+                "get_checksum": true,
+                "get_mime": true,
+                "path": "/etc/ssh/sshd_config"
+            }
+        },
+        "item": {
+            "group": "root",
+            "mode": "0600",
+            "owner": "root",
+            "path": "/etc/ssh/sshd_config"
+        },
+        "stat": {
+            "atime": 1795995099.606714,
+            "attr_flags": "",
+            "attributes": [],
+            "block_size": 4096,
+            "blocks": 8,
+            "charset": "us-ascii",
+            "checksum": "09e2e58605a96c68fe298f15afd9372b068e4487",
+            "ctime": 1795645920.9494627,
+            "dev": 64768,
+            "device_type": 0,
+            "executable": false,
+            "exists": true,
+            "gid": 0,
+            "gr_name": "root",
+            "inode": 469818070,
+            "isblk": false,
+            "ischr": false,
+            "isdir": false,
+            "isfifo": false,
+            "isgid": false,
+            "islnk": false,
+            "isreg": true,
+            "issock": false,
+            "isuid": false,
+            "mimetype": "text/plain",
+            "mode": "0600",
+            "mtime": 1795392000.0,
+            "nlink": 1,
+            "path": "/etc/ssh/sshd_config",
+            "pw_name": "root",
+            "readable": true,
+            "rgrp": false,
+            "roth": false,
+            "rusr": true,
+            "size": 3674,
+            "uid": 0,
+            "version": "2423975931",
+            "wgrp": false,
+            "woth": false,
+            "writeable": true,
+            "wusr": true,
+            "xgrp": false,
+            "xoth": false,
+            "xusr": false
+        }
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:57,524 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stat': {'exists': True, 'path': '/home/kjohnson/.ssh', 'mode': '0700', 'isdir': True, 'ischr': False, 'isblk': False, 'isreg': False, 'isfifo': False, 'islnk': False, 'issock': False, 'uid': 1000, 'gid': 1000, 'size': 111, 'inode': 268635390, 'dev': 64768, 'nlink': 2, 'atime': 1795456489.63, 'mtime': 1789865811.346555, 'ctime': 1789865811.346555, 'wusr': True, 'rusr': True, 'xusr': True, 'wgrp': False, 'rgrp': False, 'xgrp': False, 'woth': False, 'roth': False, 'xoth': False, 'isuid': False, 'isgid': False, 'blocks': 0, 'block_size': 4096, 'device_type': 0, 'readable': True, 'writeable': True, 'executable': True, 'pw_name': 'kjohnson', 'gr_name': 'kjohnson', 'mimetype': 'inode/directory', 'charset': 'binary', 'version': '2419235334', 'attributes': [], 'attr_flags': ''}, 'invocation': {'module_args': {'path': '/home/kjohnson/.ssh', 'follow': False, 'get_checksum': True, 'get_mime': True, 'get_attributes': True, 'checksum_algorithm': 'sha1'}}, 'failed': False, 'item': {'path': '/home/kjohnson/.ssh', 'owner': 'kjohnson', 'group': 'kjohnson', 'mode': '0700'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "failed": false,
+        "invocation": {
+            "module_args": {
+                "checksum_algorithm": "sha1",
+                "follow": false,
+                "get_attributes": true,
+                "get_checksum": true,
+                "get_mime": true,
+                "path": "/home/kjohnson/.ssh"
+            }
+        },
+        "item": {
+            "group": "kjohnson",
+            "mode": "0700",
+            "owner": "kjohnson",
+            "path": "/home/kjohnson/.ssh"
+        },
+        "stat": {
+            "atime": 1795456489.63,
+            "attr_flags": "",
+            "attributes": [],
+            "block_size": 4096,
+            "blocks": 0,
+            "charset": "binary",
+            "ctime": 1789865811.346555,
+            "dev": 64768,
+            "device_type": 0,
+            "executable": true,
+            "exists": true,
+            "gid": 1000,
+            "gr_name": "kjohnson",
+            "inode": 268635390,
+            "isblk": false,
+            "ischr": false,
+            "isdir": true,
+            "isfifo": false,
+            "isgid": false,
+            "islnk": false,
+            "isreg": false,
+            "issock": false,
+            "isuid": false,
+            "mimetype": "inode/directory",
+            "mode": "0700",
+            "mtime": 1789865811.346555,
+            "nlink": 2,
+            "path": "/home/kjohnson/.ssh",
+            "pw_name": "kjohnson",
+            "readable": true,
+            "rgrp": false,
+            "roth": false,
+            "rusr": true,
+            "size": 111,
+            "uid": 1000,
+            "version": "2419235334",
+            "wgrp": false,
+            "woth": false,
+            "writeable": true,
+            "wusr": true,
+            "xgrp": false,
+            "xoth": false,
+            "xusr": true
+        }
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:57,552 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stat': {'exists': True, 'path': '/home/kjohnson/.ssh/authorized_keys', 'mode': '0600', 'isdir': False, 'ischr': False, 'isblk': False, 'isreg': True, 'isfifo': False, 'islnk': False, 'issock': False, 'uid': 1000, 'gid': 1000, 'size': 217, 'inode': 268638882, 'dev': 64768, 'nlink': 1, 'atime': 1795995086.8006034, 'mtime': 1789866456.7008867, 'ctime': 1795661534.7819958, 'wusr': True, 'rusr': True, 'xusr': False, 'wgrp': False, 'rgrp': False, 'xgrp': False, 'woth': False, 'roth': False, 'xoth': False, 'isuid': False, 'isgid': False, 'blocks': 8, 'block_size': 4096, 'device_type': 0, 'readable': True, 'writeable': True, 'executable': False, 'pw_name': 'kjohnson', 'gr_name': 'kjohnson', 'checksum': '73d421f695005e0580aa0e5f7ea89dc07269f48b', 'mimetype': 'text/plain', 'charset': 'us-ascii', 'version': '3882644181', 'attributes': [], 'attr_flags': ''}, 'invocation': {'module_args': {'path': '/home/kjohnson/.ssh/authorized_keys', 'follow': False, 'get_checksum': True, 'get_mime': True, 'get_attributes': True, 'checksum_algorithm': 'sha1'}}, 'failed': False, 'item': {'path': '/home/kjohnson/.ssh/authorized_keys', 'owner': 'kjohnson', 'group': 'kjohnson', 'mode': '0600'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "failed": false,
+        "invocation": {
+            "module_args": {
+                "checksum_algorithm": "sha1",
+                "follow": false,
+                "get_attributes": true,
+                "get_checksum": true,
+                "get_mime": true,
+                "path": "/home/kjohnson/.ssh/authorized_keys"
+            }
+        },
+        "item": {
+            "group": "kjohnson",
+            "mode": "0600",
+            "owner": "kjohnson",
+            "path": "/home/kjohnson/.ssh/authorized_keys"
+        },
+        "stat": {
+            "atime": 1795995086.8006034,
+            "attr_flags": "",
+            "attributes": [],
+            "block_size": 4096,
+            "blocks": 8,
+            "charset": "us-ascii",
+            "checksum": "73d421f695005e0580aa0e5f7ea89dc07269f48b",
+            "ctime": 1795661534.7819958,
+            "dev": 64768,
+            "device_type": 0,
+            "executable": false,
+            "exists": true,
+            "gid": 1000,
+            "gr_name": "kjohnson",
+            "inode": 268638882,
+            "isblk": false,
+            "ischr": false,
+            "isdir": false,
+            "isfifo": false,
+            "isgid": false,
+            "islnk": false,
+            "isreg": true,
+            "issock": false,
+            "isuid": false,
+            "mimetype": "text/plain",
+            "mode": "0600",
+            "mtime": 1789866456.7008867,
+            "nlink": 1,
+            "path": "/home/kjohnson/.ssh/authorized_keys",
+            "pw_name": "kjohnson",
+            "readable": true,
+            "rgrp": false,
+            "roth": false,
+            "rusr": true,
+            "size": 217,
+            "uid": 1000,
+            "version": "3882644181",
+            "wgrp": false,
+            "woth": false,
+            "writeable": true,
+            "wusr": true,
+            "xgrp": false,
+            "xoth": false,
+            "xusr": false
+        }
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:50:57,582 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Inspect non-system user home directory permissions] ***************************************************************************************************
+2026-11-29 18:50:57,692 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'root', 'value': ['x', '0', '0', 'Super User', '/root', '/bin/bash']}) 
+2026-11-29 18:50:57,697 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'bin', 'value': ['x', '1', '1', 'bin', '/bin', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:57,707 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'daemon', 'value': ['x', '2', '2', 'daemon', '/sbin', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:57,715 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'adm', 'value': ['x', '3', '4', 'adm', '/var/adm', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:57,723 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'lp', 'value': ['x', '4', '7', 'lp', '/var/spool/lpd', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:57,731 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sync', 'value': ['x', '5', '0', 'sync', '/sbin', '/bin/sync']}) 
+2026-11-29 18:50:57,740 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'shutdown', 'value': ['x', '6', '0', 'shutdown', '/sbin', '/sbin/shutdown']}) 
+2026-11-29 18:50:57,752 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'halt', 'value': ['x', '7', '0', 'halt', '/sbin', '/sbin/halt']}) 
+2026-11-29 18:50:57,762 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'mail', 'value': ['x', '8', '12', 'mail', '/var/spool/mail', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:57,770 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'operator', 'value': ['x', '11', '0', 'operator', '/root', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:57,781 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'games', 'value': ['x', '12', '100', 'games', '/usr/games', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:57,791 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'ftp', 'value': ['x', '14', '50', 'FTP User', '/var/ftp', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:57,803 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'nobody', 'value': ['x', '65534', '65534', 'Kernel Overflow User', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:57,811 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'tss', 'value': ['x', '59', '59', 'Account used for TPM access', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:57,820 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'systemd-oom', 'value': ['x', '999', '999', 'systemd Userspace OOM Killer', '/', '/sbin/nologin']}) 
+2026-11-29 18:50:57,829 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'dbus', 'value': ['x', '81', '81', 'System Message Bus', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:57,838 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'polkitd', 'value': ['x', '114', '114', 'User for polkitd', '/', '/sbin/nologin']}) 
+2026-11-29 18:50:57,846 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sssd', 'value': ['x', '998', '997', 'User for sssd', '/run/sssd', '/sbin/nologin']}) 
+2026-11-29 18:50:57,856 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sshd', 'value': ['x', '74', '74', 'Privilege-separated SSH', '/usr/share/empty.sshd', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:57,865 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'chrony', 'value': ['x', '997', '996', 'chrony system user', '/var/lib/chrony', '/sbin/nologin']}) 
+2026-11-29 18:50:57,875 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'systemd-coredump', 'value': ['x', '994', '994', 'systemd Core Dumper', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:58,623 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'kjohnson', 'value': ['x', '1000', '1000', 'Kristine Johnson', '/home/kjohnson', '/bin/bash']})
+2026-11-29 18:50:58,631 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'apache', 'value': ['x', '48', '48', 'Apache', '/usr/share/httpd', '/sbin/nologin']}) 
+2026-11-29 18:50:58,641 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'mysql', 'value': ['x', '27', '27', 'MySQL Server', '/var/lib/mysql', '/sbin/nologin']}) 
+2026-11-29 18:50:58,651 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'nginx', 'value': ['x', '993', '993', 'Nginx web server', '/var/lib/nginx', '/sbin/nologin']}) 
+2026-11-29 18:50:58,664 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'geoclue', 'value': ['x', '992', '992', 'User for geoclue', '/var/lib/geoclue', '/sbin/nologin']}) 
+2026-11-29 18:50:58,673 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'rtkit', 'value': ['x', '172', '172', 'RealtimeKit', '/', '/sbin/nologin']}) 
+2026-11-29 18:50:58,681 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'pipewire', 'value': ['x', '991', '991', 'PipeWire System Daemon', '/run/pipewire', '/usr/sbin/nologin']}) 
+2026-11-29 18:50:58,691 p=52125 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'wordpress', 'value': ['x', '990', '1001', 'Wordpress system user', '/var/www/wordpress', '/usr/sbin/nologin']}) 
+2026-11-29 18:51:00,230 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert non-system user home directories are not world-readable] ***************************************************************************************
+2026-11-29 18:51:00,361 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stat': {'exists': True, 'path': '/home/kjohnson', 'mode': '0700', 'isdir': True, 'ischr': False, 'isblk': False, 'isreg': False, 'isfifo': False, 'islnk': False, 'issock': False, 'uid': 1000, 'gid': 1000, 'size': 144, 'inode': 402654072, 'dev': 64768, 'nlink': 4, 'atime': 1795995088.0746143, 'mtime': 1795822831.7117853, 'ctime': 1795822831.7117853, 'wusr': True, 'rusr': True, 'xusr': True, 'wgrp': False, 'rgrp': False, 'xgrp': False, 'woth': False, 'roth': False, 'xoth': False, 'isuid': False, 'isgid': False, 'blocks': 0, 'block_size': 4096, 'device_type': 0, 'readable': True, 'writeable': True, 'executable': True, 'pw_name': 'kjohnson', 'gr_name': 'kjohnson', 'mimetype': 'inode/directory', 'charset': 'binary', 'version': '3170488840', 'attributes': [], 'attr_flags': ''}, 'invocation': {'module_args': {'path': '/home/kjohnson', 'follow': False, 'get_checksum': True, 'get_mime': True, 'get_attributes': True, 'checksum_algorithm': 'sha1'}}, 'failed': False, 'item': {'key': 'kjohnson', 'value': ['x', '1000', '1000', 'Kristine Johnson', '/home/kjohnson', '/bin/bash']}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "failed": false,
+        "invocation": {
+            "module_args": {
+                "checksum_algorithm": "sha1",
+                "follow": false,
+                "get_attributes": true,
+                "get_checksum": true,
+                "get_mime": true,
+                "path": "/home/kjohnson"
+            }
+        },
+        "item": {
+            "key": "kjohnson",
+            "value": [
+                "x",
+                "1000",
+                "1000",
+                "Kristine Johnson",
+                "/home/kjohnson",
+                "/bin/bash"
+            ]
+        },
+        "stat": {
+            "atime": 1795995088.0746143,
+            "attr_flags": "",
+            "attributes": [],
+            "block_size": 4096,
+            "blocks": 0,
+            "charset": "binary",
+            "ctime": 1795822831.7117853,
+            "dev": 64768,
+            "device_type": 0,
+            "executable": true,
+            "exists": true,
+            "gid": 1000,
+            "gr_name": "kjohnson",
+            "inode": 402654072,
+            "isblk": false,
+            "ischr": false,
+            "isdir": true,
+            "isfifo": false,
+            "isgid": false,
+            "islnk": false,
+            "isreg": false,
+            "issock": false,
+            "isuid": false,
+            "mimetype": "inode/directory",
+            "mode": "0700",
+            "mtime": 1795822831.7117853,
+            "nlink": 4,
+            "path": "/home/kjohnson",
+            "pw_name": "kjohnson",
+            "readable": true,
+            "rgrp": false,
+            "roth": false,
+            "rusr": true,
+            "size": 144,
+            "uid": 1000,
+            "version": "3170488840",
+            "wgrp": false,
+            "woth": false,
+            "writeable": true,
+            "wusr": true,
+            "xgrp": false,
+            "xoth": false,
+            "xusr": true
+        }
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:00,378 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read active sysctl values] ****************************************************************************************************************************
+2026-11-29 18:51:01,182 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.ip_forward', 'value': '0'})
+2026-11-29 18:51:01,882 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.accept_redirects', 'value': '0'})
+2026-11-29 18:51:02,631 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.accept_redirects', 'value': '0'})
+2026-11-29 18:51:03,350 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.send_redirects', 'value': '0'})
+2026-11-29 18:51:04,049 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.send_redirects', 'value': '0'})
+2026-11-29 18:51:04,761 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.accept_source_route', 'value': '0'})
+2026-11-29 18:51:05,471 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.accept_source_route', 'value': '0'})
+2026-11-29 18:51:06,190 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.log_martians', 'value': '1'})
+2026-11-29 18:51:06,930 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.log_martians', 'value': '1'})
+2026-11-29 18:51:07,659 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.rp_filter', 'value': '1'})
+2026-11-29 18:51:08,396 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.rp_filter', 'value': '1'})
+2026-11-29 18:51:09,102 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.tcp_syncookies', 'value': '1'})
+2026-11-29 18:51:10,033 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'kernel.randomize_va_space', 'value': '2'})
+2026-11-29 18:51:11,231 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'kernel.dmesg_restrict', 'value': '1'})
+2026-11-29 18:51:11,294 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert required sysctl values are active] *************************************************************************************************************
+2026-11-29 18:51:11,590 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '0', 'stderr': '', 'rc': 0, 'cmd': ['sysctl', '-n', 'net.ipv4.ip_forward'], 'start': '2026-11-29 18:51:01.107536', 'end': '2026-11-29 18:51:01.112415', 'delta': '0:00:00.004879', 'msg': '', 'invocation': {'module_args': {'argv': ['sysctl', '-n', 'net.ipv4.ip_forward'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['0'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'net.ipv4.ip_forward', 'value': '0'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "sysctl",
+            "-n",
+            "net.ipv4.ip_forward"
+        ],
+        "delta": "0:00:00.004879",
+        "end": "2026-11-29 18:51:01.112415",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "sysctl",
+                    "-n",
+                    "net.ipv4.ip_forward"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "net.ipv4.ip_forward",
+            "value": "0"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:51:01.107536",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "0",
+        "stdout_lines": [
+            "0"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:11,607 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '0', 'stderr': '', 'rc': 0, 'cmd': ['sysctl', '-n', 'net.ipv4.conf.all.accept_redirects'], 'start': '2026-11-29 18:51:01.855552', 'end': '2026-11-29 18:51:01.859872', 'delta': '0:00:00.004320', 'msg': '', 'invocation': {'module_args': {'argv': ['sysctl', '-n', 'net.ipv4.conf.all.accept_redirects'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['0'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'net.ipv4.conf.all.accept_redirects', 'value': '0'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "sysctl",
+            "-n",
+            "net.ipv4.conf.all.accept_redirects"
+        ],
+        "delta": "0:00:00.004320",
+        "end": "2026-11-29 18:51:01.859872",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "sysctl",
+                    "-n",
+                    "net.ipv4.conf.all.accept_redirects"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "net.ipv4.conf.all.accept_redirects",
+            "value": "0"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:51:01.855552",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "0",
+        "stdout_lines": [
+            "0"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:11,630 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '0', 'stderr': '', 'rc': 0, 'cmd': ['sysctl', '-n', 'net.ipv4.conf.default.accept_redirects'], 'start': '2026-11-29 18:51:02.628570', 'end': '2026-11-29 18:51:02.633129', 'delta': '0:00:00.004559', 'msg': '', 'invocation': {'module_args': {'argv': ['sysctl', '-n', 'net.ipv4.conf.default.accept_redirects'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['0'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'net.ipv4.conf.default.accept_redirects', 'value': '0'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "sysctl",
+            "-n",
+            "net.ipv4.conf.default.accept_redirects"
+        ],
+        "delta": "0:00:00.004559",
+        "end": "2026-11-29 18:51:02.633129",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "sysctl",
+                    "-n",
+                    "net.ipv4.conf.default.accept_redirects"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "net.ipv4.conf.default.accept_redirects",
+            "value": "0"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:51:02.628570",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "0",
+        "stdout_lines": [
+            "0"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:11,655 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '0', 'stderr': '', 'rc': 0, 'cmd': ['sysctl', '-n', 'net.ipv4.conf.all.send_redirects'], 'start': '2026-11-29 18:51:03.388212', 'end': '2026-11-29 18:51:03.393321', 'delta': '0:00:00.005109', 'msg': '', 'invocation': {'module_args': {'argv': ['sysctl', '-n', 'net.ipv4.conf.all.send_redirects'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['0'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'net.ipv4.conf.all.send_redirects', 'value': '0'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "sysctl",
+            "-n",
+            "net.ipv4.conf.all.send_redirects"
+        ],
+        "delta": "0:00:00.005109",
+        "end": "2026-11-29 18:51:03.393321",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "sysctl",
+                    "-n",
+                    "net.ipv4.conf.all.send_redirects"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "net.ipv4.conf.all.send_redirects",
+            "value": "0"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:51:03.388212",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "0",
+        "stdout_lines": [
+            "0"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:11,680 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '0', 'stderr': '', 'rc': 0, 'cmd': ['sysctl', '-n', 'net.ipv4.conf.default.send_redirects'], 'start': '2026-11-29 18:51:04.119673', 'end': '2026-11-29 18:51:04.124709', 'delta': '0:00:00.005036', 'msg': '', 'invocation': {'module_args': {'argv': ['sysctl', '-n', 'net.ipv4.conf.default.send_redirects'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['0'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'net.ipv4.conf.default.send_redirects', 'value': '0'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "sysctl",
+            "-n",
+            "net.ipv4.conf.default.send_redirects"
+        ],
+        "delta": "0:00:00.005036",
+        "end": "2026-11-29 18:51:04.124709",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "sysctl",
+                    "-n",
+                    "net.ipv4.conf.default.send_redirects"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "net.ipv4.conf.default.send_redirects",
+            "value": "0"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:51:04.119673",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "0",
+        "stdout_lines": [
+            "0"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:11,702 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '0', 'stderr': '', 'rc': 0, 'cmd': ['sysctl', '-n', 'net.ipv4.conf.all.accept_source_route'], 'start': '2026-11-29 18:51:04.865731', 'end': '2026-11-29 18:51:04.870048', 'delta': '0:00:00.004317', 'msg': '', 'invocation': {'module_args': {'argv': ['sysctl', '-n', 'net.ipv4.conf.all.accept_source_route'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['0'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'net.ipv4.conf.all.accept_source_route', 'value': '0'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "sysctl",
+            "-n",
+            "net.ipv4.conf.all.accept_source_route"
+        ],
+        "delta": "0:00:00.004317",
+        "end": "2026-11-29 18:51:04.870048",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "sysctl",
+                    "-n",
+                    "net.ipv4.conf.all.accept_source_route"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "net.ipv4.conf.all.accept_source_route",
+            "value": "0"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:51:04.865731",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "0",
+        "stdout_lines": [
+            "0"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:11,737 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '0', 'stderr': '', 'rc': 0, 'cmd': ['sysctl', '-n', 'net.ipv4.conf.default.accept_source_route'], 'start': '2026-11-29 18:51:05.604220', 'end': '2026-11-29 18:51:05.609596', 'delta': '0:00:00.005376', 'msg': '', 'invocation': {'module_args': {'argv': ['sysctl', '-n', 'net.ipv4.conf.default.accept_source_route'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['0'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'net.ipv4.conf.default.accept_source_route', 'value': '0'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "sysctl",
+            "-n",
+            "net.ipv4.conf.default.accept_source_route"
+        ],
+        "delta": "0:00:00.005376",
+        "end": "2026-11-29 18:51:05.609596",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "sysctl",
+                    "-n",
+                    "net.ipv4.conf.default.accept_source_route"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "net.ipv4.conf.default.accept_source_route",
+            "value": "0"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:51:05.604220",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "0",
+        "stdout_lines": [
+            "0"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:11,761 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '1', 'stderr': '', 'rc': 0, 'cmd': ['sysctl', '-n', 'net.ipv4.conf.all.log_martians'], 'start': '2026-11-29 18:51:06.357729', 'end': '2026-11-29 18:51:06.362206', 'delta': '0:00:00.004477', 'msg': '', 'invocation': {'module_args': {'argv': ['sysctl', '-n', 'net.ipv4.conf.all.log_martians'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['1'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'net.ipv4.conf.all.log_martians', 'value': '1'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "sysctl",
+            "-n",
+            "net.ipv4.conf.all.log_martians"
+        ],
+        "delta": "0:00:00.004477",
+        "end": "2026-11-29 18:51:06.362206",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "sysctl",
+                    "-n",
+                    "net.ipv4.conf.all.log_martians"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "net.ipv4.conf.all.log_martians",
+            "value": "1"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:51:06.357729",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "1",
+        "stdout_lines": [
+            "1"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:11,786 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '1', 'stderr': '', 'rc': 0, 'cmd': ['sysctl', '-n', 'net.ipv4.conf.default.log_martians'], 'start': '2026-11-29 18:51:07.130582', 'end': '2026-11-29 18:51:07.135428', 'delta': '0:00:00.004846', 'msg': '', 'invocation': {'module_args': {'argv': ['sysctl', '-n', 'net.ipv4.conf.default.log_martians'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['1'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'net.ipv4.conf.default.log_martians', 'value': '1'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "sysctl",
+            "-n",
+            "net.ipv4.conf.default.log_martians"
+        ],
+        "delta": "0:00:00.004846",
+        "end": "2026-11-29 18:51:07.135428",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "sysctl",
+                    "-n",
+                    "net.ipv4.conf.default.log_martians"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "net.ipv4.conf.default.log_martians",
+            "value": "1"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:51:07.130582",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "1",
+        "stdout_lines": [
+            "1"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:11,815 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '1', 'stderr': '', 'rc': 0, 'cmd': ['sysctl', '-n', 'net.ipv4.conf.all.rp_filter'], 'start': '2026-11-29 18:51:07.886944', 'end': '2026-11-29 18:51:07.891329', 'delta': '0:00:00.004385', 'msg': '', 'invocation': {'module_args': {'argv': ['sysctl', '-n', 'net.ipv4.conf.all.rp_filter'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['1'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'net.ipv4.conf.all.rp_filter', 'value': '1'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "sysctl",
+            "-n",
+            "net.ipv4.conf.all.rp_filter"
+        ],
+        "delta": "0:00:00.004385",
+        "end": "2026-11-29 18:51:07.891329",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "sysctl",
+                    "-n",
+                    "net.ipv4.conf.all.rp_filter"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "net.ipv4.conf.all.rp_filter",
+            "value": "1"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:51:07.886944",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "1",
+        "stdout_lines": [
+            "1"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:11,839 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '1', 'stderr': '', 'rc': 0, 'cmd': ['sysctl', '-n', 'net.ipv4.conf.default.rp_filter'], 'start': '2026-11-29 18:51:08.661172', 'end': '2026-11-29 18:51:08.665997', 'delta': '0:00:00.004825', 'msg': '', 'invocation': {'module_args': {'argv': ['sysctl', '-n', 'net.ipv4.conf.default.rp_filter'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['1'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'net.ipv4.conf.default.rp_filter', 'value': '1'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "sysctl",
+            "-n",
+            "net.ipv4.conf.default.rp_filter"
+        ],
+        "delta": "0:00:00.004825",
+        "end": "2026-11-29 18:51:08.665997",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "sysctl",
+                    "-n",
+                    "net.ipv4.conf.default.rp_filter"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "net.ipv4.conf.default.rp_filter",
+            "value": "1"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:51:08.661172",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "1",
+        "stdout_lines": [
+            "1"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:11,867 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '1', 'stderr': '', 'rc': 0, 'cmd': ['sysctl', '-n', 'net.ipv4.tcp_syncookies'], 'start': '2026-11-29 18:51:09.406008', 'end': '2026-11-29 18:51:09.410509', 'delta': '0:00:00.004501', 'msg': '', 'invocation': {'module_args': {'argv': ['sysctl', '-n', 'net.ipv4.tcp_syncookies'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['1'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'net.ipv4.tcp_syncookies', 'value': '1'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "sysctl",
+            "-n",
+            "net.ipv4.tcp_syncookies"
+        ],
+        "delta": "0:00:00.004501",
+        "end": "2026-11-29 18:51:09.410509",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "sysctl",
+                    "-n",
+                    "net.ipv4.tcp_syncookies"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "net.ipv4.tcp_syncookies",
+            "value": "1"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:51:09.406008",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "1",
+        "stdout_lines": [
+            "1"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:11,890 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '2', 'stderr': '', 'rc': 0, 'cmd': ['sysctl', '-n', 'kernel.randomize_va_space'], 'start': '2026-11-29 18:51:10.140355', 'end': '2026-11-29 18:51:10.144896', 'delta': '0:00:00.004541', 'msg': '', 'invocation': {'module_args': {'argv': ['sysctl', '-n', 'kernel.randomize_va_space'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['2'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'kernel.randomize_va_space', 'value': '2'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "sysctl",
+            "-n",
+            "kernel.randomize_va_space"
+        ],
+        "delta": "0:00:00.004541",
+        "end": "2026-11-29 18:51:10.144896",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "sysctl",
+                    "-n",
+                    "kernel.randomize_va_space"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "kernel.randomize_va_space",
+            "value": "2"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:51:10.140355",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "2",
+        "stdout_lines": [
+            "2"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:11,914 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item={'changed': False, 'stdout': '1', 'stderr': '', 'rc': 0, 'cmd': ['sysctl', '-n', 'kernel.dmesg_restrict'], 'start': '2026-11-29 18:51:11.579043', 'end': '2026-11-29 18:51:11.584492', 'delta': '0:00:00.005449', 'msg': '', 'invocation': {'module_args': {'argv': ['sysctl', '-n', 'kernel.dmesg_restrict'], '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['1'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': {'name': 'kernel.dmesg_restrict', 'value': '1'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "sysctl",
+            "-n",
+            "kernel.dmesg_restrict"
+        ],
+        "delta": "0:00:00.005449",
+        "end": "2026-11-29 18:51:11.584492",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "sysctl",
+                    "-n",
+                    "kernel.dmesg_restrict"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": {
+            "name": "kernel.dmesg_restrict",
+            "value": "1"
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-11-29 18:51:11.579043",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "1",
+        "stdout_lines": [
+            "1"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:11,951 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read active SELinux mode for validation] **************************************************************************************************************
+2026-11-29 18:51:12,774 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:51:12,790 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert SELinux is enforcing] **************************************************************************************************************************
+2026-11-29 18:51:12,866 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:12,882 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read persistent SELinux policy settings] **************************************************************************************************************
+2026-11-29 18:51:14,617 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:51:14,632 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert SELinux enforcing mode and targeted policy persist] ********************************************************************************************
+2026-11-29 18:51:14,698 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:14,717 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Check auditd service state] ***************************************************************************************************************************
+2026-11-29 18:51:15,483 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:51:15,499 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Check whether auditd is enabled] **********************************************************************************************************************
+2026-11-29 18:51:16,266 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:51:16,282 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert auditd is running] *****************************************************************************************************************************
+2026-11-29 18:51:16,338 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:16,352 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read audit subsystem status for validation] ***********************************************************************************************************
+2026-11-29 18:51:17,123 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:51:17,138 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert the kernel audit subsystem is enabled] *********************************************************************************************************
+2026-11-29 18:51:17,208 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:17,239 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Read currently loaded audit rules for validation] *****************************************************************************************************
+2026-11-29 18:51:18,035 p=52125 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:51:18,051 p=52125 u=kristine_johnson n=ansible | TASK [security_hardening : Assert required audit rules are loaded] ***************************************************************************************************************
+2026-11-29 18:51:18,113 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/passwd) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": "/etc/passwd",
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:18,121 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/shadow) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": "/etc/shadow",
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:18,138 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/group) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": "/etc/group",
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:18,151 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/gshadow) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": "/etc/gshadow",
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:18,167 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/sudoers) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": "/etc/sudoers",
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:18,183 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/sudoers.d) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": "/etc/sudoers.d",
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:18,198 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/ssh/sshd_config) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": "/etc/ssh/sshd_config",
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:18,217 p=52125 u=kristine_johnson n=ansible | failed: [alma01] (item=/etc/ssh/sshd_config.d) => {
+    "ansible_loop_var": "item",
+    "assertion": "item in hardening_validation_audit_rules.stdout",
+    "changed": false,
+    "evaluated_to": false,
+    "item": "/etc/ssh/sshd_config.d",
+    "msg": "Required audit rule '/etc/ssh/sshd_config.d' is not loaded."
+}
+2026-11-29 18:51:18,229 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=time-change) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": "time-change",
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:18,246 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=network-change) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": "network-change",
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:18,260 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=privileged-commands) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": "privileged-commands",
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:18,278 p=52125 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/selinux/) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": "/etc/selinux/",
+    "msg": "All assertions passed"
+}
+2026-11-29 18:51:18,289 p=52125 u=kristine_johnson n=ansible | PLAY RECAP ***********************************************************************************************************************************************************************
+2026-11-29 18:51:18,290 p=52125 u=kristine_johnson n=ansible | alma01                     : ok=153  changed=0    unreachable=0    failed=1    skipped=20   rescued=0    ignored=0   

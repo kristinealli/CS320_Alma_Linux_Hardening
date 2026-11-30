@@ -1,0 +1,1280 @@
+2026-11-29 18:42:35,136 p=50144 u=kristine_johnson n=ansible | PLAY [Apply AlmaLinux security baseline] *****************************************************************************************************************************************
+2026-11-29 18:42:35,315 p=50144 u=kristine_johnson n=ansible | TASK [Gathering Facts] ***********************************************************************************************************************************************************
+2026-11-29 18:42:38,272 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:42:38,309 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Confirm target is AlmaLinux 10 before making changes] *************************************************************************************************
+2026-11-29 18:42:38,372 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:42:38,390 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Install local and remote login warning banners] *******************************************************************************************************
+2026-11-29 18:42:40,418 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/issue)
+2026-11-29 18:42:41,766 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/issue.net)
+2026-11-29 18:42:41,782 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read local account records for SSH path lookup] *******************************************************************************************************
+2026-11-29 18:42:43,023 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:42:43,042 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Confirm the SSH administrator exists locally] *********************************************************************************************************
+2026-11-29 18:42:43,094 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:42:43,113 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Confirm the admin user has an authorized key] *********************************************************************************************************
+2026-11-29 18:42:43,982 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:42:43,998 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Stop if there is no usable authorized key] ************************************************************************************************************
+2026-11-29 18:42:44,159 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:42:44,175 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Install SSH hardening drop-in] ************************************************************************************************************************
+2026-11-29 18:42:45,508 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:42:45,526 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Validate the complete SSH configuration] **************************************************************************************************************
+2026-11-29 18:42:46,553 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:42:46,568 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Apply pending SSH configuration changes] **************************************************************************************************************
+2026-11-29 18:42:46,593 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read effective SSH banner configuration] **************************************************************************************************************
+2026-11-29 18:42:47,382 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:42:47,401 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Assert SSH references the remote warning banner] ******************************************************************************************************
+2026-11-29 18:42:47,494 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:42:47,510 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Refresh DNF package metadata] *************************************************************************************************************************
+2026-11-29 18:42:51,999 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:42:52,019 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Install available security updates] *******************************************************************************************************************
+2026-11-29 18:42:53,616 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:42:53,631 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Install dnf-automatic] ********************************************************************************************************************************
+2026-11-29 18:42:55,148 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:42:55,161 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Limit automatic updates to security fixes] ************************************************************************************************************
+2026-11-29 18:42:56,214 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:42:56,232 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Enable automatic installation of updates] *************************************************************************************************************
+2026-11-29 18:42:57,014 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:42:57,032 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Enable and start dnf-automatic timer] *****************************************************************************************************************
+2026-11-29 18:42:58,914 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:42:58,929 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Set password quality requirements] ********************************************************************************************************************
+2026-11-29 18:43:00,151 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'minlen', 'value': '14'})
+2026-11-29 18:43:00,880 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'dcredit', 'value': '-1'})
+2026-11-29 18:43:01,611 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'ucredit', 'value': '-1'})
+2026-11-29 18:43:02,345 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'lcredit', 'value': '-1'})
+2026-11-29 18:43:03,087 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'ocredit', 'value': '-1'})
+2026-11-29 18:43:03,117 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Set password aging defaults for new accounts] *********************************************************************************************************
+2026-11-29 18:43:03,893 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'PASS_MAX_DAYS', 'value': '90'})
+2026-11-29 18:43:04,696 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'PASS_MIN_DAYS', 'value': '1'})
+2026-11-29 18:43:05,406 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'PASS_WARN_AGE', 'value': '7'})
+2026-11-29 18:43:05,425 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Set inactive-account lock default] ********************************************************************************************************************
+2026-11-29 18:43:06,174 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:06,188 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read local account records] ***************************************************************************************************************************
+2026-11-29 18:43:06,937 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:06,953 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Define accounts used for automation] ******************************************************************************************************************
+2026-11-29 18:43:07,092 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:07,106 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Confirm automation accounts exist] ********************************************************************************************************************
+2026-11-29 18:43:07,158 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=kjohnson) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": "kjohnson",
+    "msg": "All assertions passed"
+}
+2026-11-29 18:43:07,177 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Apply password aging to existing interactive users] ***************************************************************************************************
+2026-11-29 18:43:07,278 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'root', 'value': ['x', '0', '0', 'Super User', '/root', '/bin/bash']}) 
+2026-11-29 18:43:07,286 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'bin', 'value': ['x', '1', '1', 'bin', '/bin', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,294 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'daemon', 'value': ['x', '2', '2', 'daemon', '/sbin', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,304 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'adm', 'value': ['x', '3', '4', 'adm', '/var/adm', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,311 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'lp', 'value': ['x', '4', '7', 'lp', '/var/spool/lpd', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,324 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sync', 'value': ['x', '5', '0', 'sync', '/sbin', '/bin/sync']}) 
+2026-11-29 18:43:07,332 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'shutdown', 'value': ['x', '6', '0', 'shutdown', '/sbin', '/sbin/shutdown']}) 
+2026-11-29 18:43:07,344 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'halt', 'value': ['x', '7', '0', 'halt', '/sbin', '/sbin/halt']}) 
+2026-11-29 18:43:07,353 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'mail', 'value': ['x', '8', '12', 'mail', '/var/spool/mail', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,365 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'operator', 'value': ['x', '11', '0', 'operator', '/root', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,373 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'games', 'value': ['x', '12', '100', 'games', '/usr/games', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,382 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'ftp', 'value': ['x', '14', '50', 'FTP User', '/var/ftp', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,394 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'nobody', 'value': ['x', '65534', '65534', 'Kernel Overflow User', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,403 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'tss', 'value': ['x', '59', '59', 'Account used for TPM access', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,412 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'systemd-oom', 'value': ['x', '999', '999', 'systemd Userspace OOM Killer', '/', '/sbin/nologin']}) 
+2026-11-29 18:43:07,422 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'dbus', 'value': ['x', '81', '81', 'System Message Bus', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,433 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'polkitd', 'value': ['x', '114', '114', 'User for polkitd', '/', '/sbin/nologin']}) 
+2026-11-29 18:43:07,440 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sssd', 'value': ['x', '998', '997', 'User for sssd', '/run/sssd', '/sbin/nologin']}) 
+2026-11-29 18:43:07,448 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'sshd', 'value': ['x', '74', '74', 'Privilege-separated SSH', '/usr/share/empty.sshd', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,456 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'chrony', 'value': ['x', '997', '996', 'chrony system user', '/var/lib/chrony', '/sbin/nologin']}) 
+2026-11-29 18:43:07,464 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'systemd-coredump', 'value': ['x', '994', '994', 'systemd Core Dumper', '/', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,488 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'kjohnson', 'value': ['x', '1000', '1000', 'Kristine Johnson', '/home/kjohnson', '/bin/bash']}) 
+2026-11-29 18:43:07,499 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'apache', 'value': ['x', '48', '48', 'Apache', '/usr/share/httpd', '/sbin/nologin']}) 
+2026-11-29 18:43:07,509 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'mysql', 'value': ['x', '27', '27', 'MySQL Server', '/var/lib/mysql', '/sbin/nologin']}) 
+2026-11-29 18:43:07,518 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'nginx', 'value': ['x', '993', '993', 'Nginx web server', '/var/lib/nginx', '/sbin/nologin']}) 
+2026-11-29 18:43:07,526 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'geoclue', 'value': ['x', '992', '992', 'User for geoclue', '/var/lib/geoclue', '/sbin/nologin']}) 
+2026-11-29 18:43:07,541 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'rtkit', 'value': ['x', '172', '172', 'RealtimeKit', '/', '/sbin/nologin']}) 
+2026-11-29 18:43:07,556 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'pipewire', 'value': ['x', '991', '991', 'PipeWire System Daemon', '/run/pipewire', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,563 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'key': 'wordpress', 'value': ['x', '990', '1001', 'Wordpress system user', '/var/www/wordpress', '/usr/sbin/nologin']}) 
+2026-11-29 18:43:07,582 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:43:07,597 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read inactivity values for existing non-automation users] *********************************************************************************************
+2026-11-29 18:43:07,707 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,714 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,723 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,731 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,741 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,751 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,762 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,773 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,781 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,790 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,802 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,813 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,826 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,837 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,846 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,858 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,867 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,878 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,886 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,898 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,906 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,930 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,941 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,952 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,962 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,974 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,988 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:07,997 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:08,005 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=None) 
+2026-11-29 18:43:08,011 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:43:08,029 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Set the inactive period for existing non-automation users] ********************************************************************************************
+2026-11-29 18:43:08,108 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'root', 'value': ['x', '0', '0', 'Super User', '/root', '/bin/bash']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,114 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'bin', 'value': ['x', '1', '1', 'bin', '/bin', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,122 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'daemon', 'value': ['x', '2', '2', 'daemon', '/sbin', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,134 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'adm', 'value': ['x', '3', '4', 'adm', '/var/adm', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,141 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'lp', 'value': ['x', '4', '7', 'lp', '/var/spool/lpd', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,152 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'sync', 'value': ['x', '5', '0', 'sync', '/sbin', '/bin/sync']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,164 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'shutdown', 'value': ['x', '6', '0', 'shutdown', '/sbin', '/sbin/shutdown']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,173 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'halt', 'value': ['x', '7', '0', 'halt', '/sbin', '/sbin/halt']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,187 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'mail', 'value': ['x', '8', '12', 'mail', '/var/spool/mail', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,194 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'operator', 'value': ['x', '11', '0', 'operator', '/root', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,204 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'games', 'value': ['x', '12', '100', 'games', '/usr/games', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,217 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'ftp', 'value': ['x', '14', '50', 'FTP User', '/var/ftp', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,230 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int < 60000', 'item': {'key': 'nobody', 'value': ['x', '65534', '65534', 'Kernel Overflow User', '/', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,240 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'tss', 'value': ['x', '59', '59', 'Account used for TPM access', '/', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,256 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'systemd-oom', 'value': ['x', '999', '999', 'systemd Userspace OOM Killer', '/', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,268 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'dbus', 'value': ['x', '81', '81', 'System Message Bus', '/', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,277 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'polkitd', 'value': ['x', '114', '114', 'User for polkitd', '/', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,288 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'sssd', 'value': ['x', '998', '997', 'User for sssd', '/run/sssd', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,296 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'sshd', 'value': ['x', '74', '74', 'Privilege-separated SSH', '/usr/share/empty.sshd', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,305 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'chrony', 'value': ['x', '997', '996', 'chrony system user', '/var/lib/chrony', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,314 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'systemd-coredump', 'value': ['x', '994', '994', 'systemd Core Dumper', '/', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,325 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.key not in hardening_automation_users', 'item': {'key': 'kjohnson', 'value': ['x', '1000', '1000', 'Kristine Johnson', '/home/kjohnson', '/bin/bash']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,333 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'apache', 'value': ['x', '48', '48', 'Apache', '/usr/share/httpd', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,344 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'mysql', 'value': ['x', '27', '27', 'MySQL Server', '/var/lib/mysql', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,353 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'nginx', 'value': ['x', '993', '993', 'Nginx web server', '/var/lib/nginx', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,362 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'geoclue', 'value': ['x', '992', '992', 'User for geoclue', '/var/lib/geoclue', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,370 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'rtkit', 'value': ['x', '172', '172', 'RealtimeKit', '/', '/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,380 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'pipewire', 'value': ['x', '991', '991', 'PipeWire System Daemon', '/run/pipewire', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,386 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item={'changed': False, 'skipped': True, 'skip_reason': 'Conditional result was False', 'false_condition': 'item.value[1] | int >= 1000', 'item': {'key': 'wordpress', 'value': ['x', '990', '1001', 'Wordpress system user', '/var/www/wordpress', '/usr/sbin/nologin']}, 'ansible_loop_var': 'item'}) 
+2026-11-29 18:43:08,402 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:43:08,418 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Create a dedicated faillock exemption group] **********************************************************************************************************
+2026-11-29 18:43:09,479 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:09,500 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Exempt automation accounts from faillock lockout] *****************************************************************************************************
+2026-11-29 18:43:11,218 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=kjohnson)
+2026-11-29 18:43:11,285 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read the current authselect profile] ******************************************************************************************************************
+2026-11-29 18:43:14,239 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:14,452 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Enable faillock through the active authselect profile] ************************************************************************************************
+2026-11-29 18:43:15,003 p=50144 u=kristine_johnson n=ansible | skipping: [alma01] => (item=with-faillock) 
+2026-11-29 18:43:15,006 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:43:15,022 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Apply authselect profile changes] *********************************************************************************************************************
+2026-11-29 18:43:15,139 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:43:15,157 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Verify authselect-managed PAM files] ******************************************************************************************************************
+2026-11-29 18:43:16,040 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:16,062 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read the active authselect features] ******************************************************************************************************************
+2026-11-29 18:43:16,876 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:16,895 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Assert the required PAM features are enabled] *********************************************************************************************************
+2026-11-29 18:43:16,980 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:43:16,997 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Verify pam_pwquality is active in both PAM stacks] ****************************************************************************************************
+2026-11-29 18:43:17,816 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/pam.d/system-auth)
+2026-11-29 18:43:18,606 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=/etc/pam.d/password-auth)
+2026-11-29 18:43:18,628 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Assert password quality is enforced by PAM] ***********************************************************************************************************
+2026-11-29 18:43:18,871 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:43:18,889 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Configure the faillock exemption group] ***************************************************************************************************************
+2026-11-29 18:43:19,724 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:19,739 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Configure faillock thresholds] ************************************************************************************************************************
+2026-11-29 18:43:20,574 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'deny', 'value': 5})
+2026-11-29 18:43:21,363 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'fail_interval', 'value': 900})
+2026-11-29 18:43:22,084 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'unlock_time', 'value': 900})
+2026-11-29 18:43:22,101 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Ensure root-equivalent faillock behavior is not enabled] **********************************************************************************************
+2026-11-29 18:43:22,857 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:22,873 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Install firewalld] ************************************************************************************************************************************
+2026-11-29 18:43:25,964 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:25,978 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Enable and start firewalld] ***************************************************************************************************************************
+2026-11-29 18:43:27,016 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:27,030 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Calculate the allowed firewall services] **************************************************************************************************************
+2026-11-29 18:43:27,129 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:27,143 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Validate firewall allowlist inputs] *******************************************************************************************************************
+2026-11-29 18:43:27,199 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:43:27,214 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Allow SSH from the management network] ****************************************************************************************************************
+2026-11-29 18:43:28,905 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:28,926 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Allow required application services] ******************************************************************************************************************
+2026-11-29 18:43:28,958 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:43:28,973 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Allow required application ports] *********************************************************************************************************************
+2026-11-29 18:43:29,001 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:43:29,027 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Place the interface in the intended zone] *************************************************************************************************************
+2026-11-29 18:43:29,974 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:29,989 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Set the zone to drop unapproved inbound traffic] ******************************************************************************************************
+2026-11-29 18:43:30,938 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:30,953 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read the runtime firewall zone configuration] *********************************************************************************************************
+2026-11-29 18:43:32,157 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:32,174 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Apply the permanent zone target to the running firewall] **********************************************************************************************
+2026-11-29 18:43:32,211 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:43:32,226 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime services in the firewall zone] ***********************************************************************************************************
+2026-11-29 18:43:33,394 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:33,409 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent services in the firewall zone] *********************************************************************************************************
+2026-11-29 18:43:34,597 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:34,634 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime ports in the firewall zone] **************************************************************************************************************
+2026-11-29 18:43:35,952 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:35,967 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent ports in the firewall zone] ************************************************************************************************************
+2026-11-29 18:43:37,137 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:37,151 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime protocols in the firewall zone] **********************************************************************************************************
+2026-11-29 18:43:38,299 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:38,313 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent protocols in the firewall zone] ********************************************************************************************************
+2026-11-29 18:43:39,497 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:39,516 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime rich rules in the firewall zone] *********************************************************************************************************
+2026-11-29 18:43:41,028 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:41,118 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent rich rules in the firewall zone] *******************************************************************************************************
+2026-11-29 18:43:42,326 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:42,340 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read runtime source assignments in the firewall zone] *************************************************************************************************
+2026-11-29 18:43:43,578 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:43,613 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read permanent source assignments in the firewall zone] ***********************************************************************************************
+2026-11-29 18:43:45,034 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:45,050 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Collect current firewall-zone configuration] **********************************************************************************************************
+2026-11-29 18:43:45,154 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:45,169 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Remove unapproved firewall services] ******************************************************************************************************************
+2026-11-29 18:43:45,241 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:43:45,466 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Remove unapproved firewall ports] *********************************************************************************************************************
+2026-11-29 18:43:45,548 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:43:45,563 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Remove unapproved firewall protocols] *****************************************************************************************************************
+2026-11-29 18:43:45,594 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:43:45,609 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Remove unapproved firewall rich rules] ****************************************************************************************************************
+2026-11-29 18:43:45,688 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:43:45,703 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Remove source-based zone assignments] *****************************************************************************************************************
+2026-11-29 18:43:45,828 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:43:45,846 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Remove managed IP forwarding override on router hosts] ************************************************************************************************
+2026-11-29 18:43:45,945 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:43:45,960 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Apply persistent kernel and network protections] ******************************************************************************************************
+2026-11-29 18:43:47,100 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.ip_forward', 'value': '0'})
+2026-11-29 18:43:47,833 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.accept_redirects', 'value': '0'})
+2026-11-29 18:43:48,559 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.accept_redirects', 'value': '0'})
+2026-11-29 18:43:49,296 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.send_redirects', 'value': '0'})
+2026-11-29 18:43:50,015 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.send_redirects', 'value': '0'})
+2026-11-29 18:43:50,779 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.accept_source_route', 'value': '0'})
+2026-11-29 18:43:51,534 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.accept_source_route', 'value': '0'})
+2026-11-29 18:43:52,244 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.log_martians', 'value': '1'})
+2026-11-29 18:43:52,954 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.log_martians', 'value': '1'})
+2026-11-29 18:43:53,699 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.all.rp_filter', 'value': '1'})
+2026-11-29 18:43:54,465 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.conf.default.rp_filter', 'value': '1'})
+2026-11-29 18:43:55,226 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'net.ipv4.tcp_syncookies', 'value': '1'})
+2026-11-29 18:43:55,986 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'kernel.randomize_va_space', 'value': '2'})
+2026-11-29 18:43:56,835 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'name': 'kernel.dmesg_restrict', 'value': '1'})
+2026-11-29 18:43:56,898 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Configure SELinux enforcing mode and targeted policy] *************************************************************************************************
+2026-11-29 18:43:58,980 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:58,998 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Require a reboot before continuing if SELinux changes need one] ***************************************************************************************
+2026-11-29 18:43:59,047 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:43:59,064 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read the active SELinux mode] *************************************************************************************************************************
+2026-11-29 18:43:59,905 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:43:59,921 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read SELinux policy and persistent configuration] *****************************************************************************************************
+2026-11-29 18:44:00,782 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:44:00,810 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read persistent SELinux settings] *********************************************************************************************************************
+2026-11-29 18:44:01,650 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:44:01,667 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Assert SELinux is enforcing with the targeted policy] *************************************************************************************************
+2026-11-29 18:44:01,793 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+2026-11-29 18:44:01,809 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Install auditd] ***************************************************************************************************************************************
+2026-11-29 18:44:03,360 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:44:03,373 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Configure bounded audit log rotation] *****************************************************************************************************************
+2026-11-29 18:44:04,179 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'log_file', 'value': '/var/log/audit/audit.log'})
+2026-11-29 18:44:04,900 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'max_log_file', 'value': '50'})
+2026-11-29 18:44:05,635 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'num_logs', 'value': '10'})
+2026-11-29 18:44:06,346 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item={'key': 'max_log_file_action', 'value': 'ROTATE'})
+2026-11-29 18:44:06,365 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Enable and start auditd] ******************************************************************************************************************************
+2026-11-29 18:44:07,399 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:44:07,414 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Reload auditd configuration when rotation settings change] ********************************************************************************************
+2026-11-29 18:44:07,456 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:44:07,471 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Enable audit logging for pam_faillock failures] *******************************************************************************************************
+2026-11-29 18:44:08,242 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:44:08,264 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Ensure the persistent audit rules directory exists] ***************************************************************************************************
+2026-11-29 18:44:09,028 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:44:09,042 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Install persistent hardening audit rules] *************************************************************************************************************
+2026-11-29 18:44:10,611 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:44:10,631 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Load persistent audit rules] **************************************************************************************************************************
+2026-11-29 18:44:10,685 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:44:10,703 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Assert audit-rule reload succeeded or reported existing rules] ****************************************************************************************
+2026-11-29 18:44:10,754 p=50144 u=kristine_johnson n=ansible | skipping: [alma01]
+2026-11-29 18:44:10,771 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Read the managed audit rules for duplicate-safe application] ******************************************************************************************
+2026-11-29 18:44:11,807 p=50144 u=kristine_johnson n=ansible | ok: [alma01]
+2026-11-29 18:44:11,824 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Apply managed audit rules individually to fill any gaps] **********************************************************************************************
+2026-11-29 18:44:12,682 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-w /etc/passwd -p wa -k identity)
+2026-11-29 18:44:15,627 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-w /etc/shadow -p wa -k identity)
+2026-11-29 18:44:16,348 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-w /etc/group -p wa -k identity)
+2026-11-29 18:44:17,077 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-w /etc/gshadow -p wa -k identity)
+2026-11-29 18:44:17,796 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-w /etc/sudoers -p wa -k scope)
+2026-11-29 18:44:18,499 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-w /etc/sudoers.d/ -p wa -k scope)
+2026-11-29 18:44:19,209 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-w /etc/ssh/sshd_config -p wa -k sshd)
+2026-11-29 18:44:19,949 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-w /etc/ssh/sshd_config.d/ -p wa -k sshd)
+2026-11-29 18:44:20,699 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-w /etc/selinux/config -p wa -k selinux-change)
+2026-11-29 18:44:21,492 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-w /etc/NetworkManager/ -p wa -k network-change)
+2026-11-29 18:44:22,242 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-w /etc/hosts -p wa -k network-change)
+2026-11-29 18:44:22,965 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-w /etc/hostname -p wa -k network-change)
+2026-11-29 18:44:23,711 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-w /etc/localtime -p wa -k time-change)
+2026-11-29 18:44:24,460 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-w /usr/bin/sudo -p x -k privileged-commands)
+2026-11-29 18:44:25,332 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-a always,exit -F arch=b64 -S adjtimex,settimeofday,clock_settime,clock_adjtime -k time-change)
+2026-11-29 18:44:26,075 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-a always,exit -F arch=b64 -S sethostname,setdomainname -k network-change)
+2026-11-29 18:44:26,798 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k privileged-commands)
+2026-11-29 18:44:27,532 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-a always,exit -F arch=b32 -S adjtimex,settimeofday,clock_settime,clock_adjtime -k time-change)
+2026-11-29 18:44:28,310 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-a always,exit -F arch=b32 -S sethostname,setdomainname -k network-change)
+2026-11-29 18:44:29,053 p=50144 u=kristine_johnson n=ansible | ok: [alma01] => (item=-a always,exit -F arch=b32 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k privileged-commands)
+2026-11-29 18:44:29,101 p=50144 u=kristine_johnson n=ansible | TASK [security_hardening : Assert individual audit rules were applied or already loaded] *****************************************************************************************
+2026-11-29 18:44:29,300 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:14.766481', 'end': '2026-11-29 18:44:14.771473', 'delta': '0:00:00.004992', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-w /etc/passwd -p wa -k identity', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-w /etc/passwd -p wa -k identity', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.004992",
+        "end": "2026-11-29 18:44:14.771473",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-w /etc/passwd -p wa -k identity",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-w /etc/passwd -p wa -k identity",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:14.766481",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-w /etc/passwd -p wa -k identity': "
+}
+2026-11-29 18:44:29,318 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:15.541039', 'end': '2026-11-29 18:44:15.546255', 'delta': '0:00:00.005216', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-w /etc/shadow -p wa -k identity', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-w /etc/shadow -p wa -k identity', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.005216",
+        "end": "2026-11-29 18:44:15.546255",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-w /etc/shadow -p wa -k identity",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-w /etc/shadow -p wa -k identity",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:15.541039",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-w /etc/shadow -p wa -k identity': "
+}
+2026-11-29 18:44:29,357 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:16.290079', 'end': '2026-11-29 18:44:16.295010', 'delta': '0:00:00.004931', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-w /etc/group -p wa -k identity', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-w /etc/group -p wa -k identity', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.004931",
+        "end": "2026-11-29 18:44:16.295010",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-w /etc/group -p wa -k identity",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-w /etc/group -p wa -k identity",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:16.290079",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-w /etc/group -p wa -k identity': "
+}
+2026-11-29 18:44:29,393 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:17.048574', 'end': '2026-11-29 18:44:17.053415', 'delta': '0:00:00.004841', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-w /etc/gshadow -p wa -k identity', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-w /etc/gshadow -p wa -k identity', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.004841",
+        "end": "2026-11-29 18:44:17.053415",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-w /etc/gshadow -p wa -k identity",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-w /etc/gshadow -p wa -k identity",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:17.048574",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-w /etc/gshadow -p wa -k identity': "
+}
+2026-11-29 18:44:29,423 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:17.793547', 'end': '2026-11-29 18:44:17.798441', 'delta': '0:00:00.004894', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-w /etc/sudoers -p wa -k scope', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-w /etc/sudoers -p wa -k scope', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.004894",
+        "end": "2026-11-29 18:44:17.798441",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-w /etc/sudoers -p wa -k scope",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-w /etc/sudoers -p wa -k scope",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:17.793547",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-w /etc/sudoers -p wa -k scope': "
+}
+2026-11-29 18:44:29,447 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:18.533460', 'end': '2026-11-29 18:44:18.538363', 'delta': '0:00:00.004903', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-w /etc/sudoers.d/ -p wa -k scope', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-w /etc/sudoers.d/ -p wa -k scope', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.004903",
+        "end": "2026-11-29 18:44:18.538363",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-w /etc/sudoers.d/ -p wa -k scope",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-w /etc/sudoers.d/ -p wa -k scope",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:18.533460",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-w /etc/sudoers.d/ -p wa -k scope': "
+}
+2026-11-29 18:44:29,480 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:19.272560', 'end': '2026-11-29 18:44:19.277415', 'delta': '0:00:00.004855', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-w /etc/ssh/sshd_config -p wa -k sshd', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-w /etc/ssh/sshd_config -p wa -k sshd', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.004855",
+        "end": "2026-11-29 18:44:19.277415",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-w /etc/ssh/sshd_config -p wa -k sshd",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-w /etc/ssh/sshd_config -p wa -k sshd",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:19.272560",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-w /etc/ssh/sshd_config -p wa -k sshd': "
+}
+2026-11-29 18:44:29,506 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:20.033405', 'end': '2026-11-29 18:44:20.038555', 'delta': '0:00:00.005150', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-w /etc/ssh/sshd_config.d/ -p wa -k sshd', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-w /etc/ssh/sshd_config.d/ -p wa -k sshd', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.005150",
+        "end": "2026-11-29 18:44:20.038555",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-w /etc/ssh/sshd_config.d/ -p wa -k sshd",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-w /etc/ssh/sshd_config.d/ -p wa -k sshd",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:20.033405",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-w /etc/ssh/sshd_config.d/ -p wa -k sshd': "
+}
+2026-11-29 18:44:29,539 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:20.820589', 'end': '2026-11-29 18:44:20.825805', 'delta': '0:00:00.005216', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-w /etc/selinux/config -p wa -k selinux-change', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-w /etc/selinux/config -p wa -k selinux-change', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.005216",
+        "end": "2026-11-29 18:44:20.825805",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-w /etc/selinux/config -p wa -k selinux-change",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-w /etc/selinux/config -p wa -k selinux-change",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:20.820589",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-w /etc/selinux/config -p wa -k selinux-change': "
+}
+2026-11-29 18:44:29,572 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:21.645375', 'end': '2026-11-29 18:44:21.651140', 'delta': '0:00:00.005765', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-w /etc/NetworkManager/ -p wa -k network-change', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-w /etc/NetworkManager/ -p wa -k network-change', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.005765",
+        "end": "2026-11-29 18:44:21.651140",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-w /etc/NetworkManager/ -p wa -k network-change",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-w /etc/NetworkManager/ -p wa -k network-change",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:21.645375",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-w /etc/NetworkManager/ -p wa -k network-change': "
+}
+2026-11-29 18:44:29,599 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:22.425759', 'end': '2026-11-29 18:44:22.430804', 'delta': '0:00:00.005045', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-w /etc/hosts -p wa -k network-change', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-w /etc/hosts -p wa -k network-change', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.005045",
+        "end": "2026-11-29 18:44:22.430804",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-w /etc/hosts -p wa -k network-change",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-w /etc/hosts -p wa -k network-change",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:22.425759",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-w /etc/hosts -p wa -k network-change': "
+}
+2026-11-29 18:44:29,622 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:23.183554', 'end': '2026-11-29 18:44:23.188361', 'delta': '0:00:00.004807', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-w /etc/hostname -p wa -k network-change', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-w /etc/hostname -p wa -k network-change', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.004807",
+        "end": "2026-11-29 18:44:23.188361",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-w /etc/hostname -p wa -k network-change",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-w /etc/hostname -p wa -k network-change",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:23.183554",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-w /etc/hostname -p wa -k network-change': "
+}
+2026-11-29 18:44:29,650 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:23.958962', 'end': '2026-11-29 18:44:23.964204', 'delta': '0:00:00.005242', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-w /etc/localtime -p wa -k time-change', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-w /etc/localtime -p wa -k time-change', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.005242",
+        "end": "2026-11-29 18:44:23.964204",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-w /etc/localtime -p wa -k time-change",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-w /etc/localtime -p wa -k time-change",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:23.958962",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-w /etc/localtime -p wa -k time-change': "
+}
+2026-11-29 18:44:29,682 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:24.745793', 'end': '2026-11-29 18:44:24.750744', 'delta': '0:00:00.004951', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-w /usr/bin/sudo -p x -k privileged-commands', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-w /usr/bin/sudo -p x -k privileged-commands', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.004951",
+        "end": "2026-11-29 18:44:24.750744",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-w /usr/bin/sudo -p x -k privileged-commands",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-w /usr/bin/sudo -p x -k privileged-commands",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:24.745793",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-w /usr/bin/sudo -p x -k privileged-commands': "
+}
+2026-11-29 18:44:29,713 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:25.653347', 'end': '2026-11-29 18:44:25.658353', 'delta': '0:00:00.005006', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-a always,exit -F arch=b64 -S adjtimex,settimeofday,clock_settime,clock_adjtime -k time-change', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-a always,exit -F arch=b64 -S adjtimex,settimeofday,clock_settime,clock_adjtime -k time-change', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.005006",
+        "end": "2026-11-29 18:44:25.658353",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-a always,exit -F arch=b64 -S adjtimex,settimeofday,clock_settime,clock_adjtime -k time-change",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-a always,exit -F arch=b64 -S adjtimex,settimeofday,clock_settime,clock_adjtime -k time-change",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:25.653347",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-a always,exit -F arch=b64 -S adjtimex,settimeofday,clock_settime,clock_adjtime -k time-change': "
+}
+2026-11-29 18:44:29,737 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:26.432734', 'end': '2026-11-29 18:44:26.437595', 'delta': '0:00:00.004861', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-a always,exit -F arch=b64 -S sethostname,setdomainname -k network-change', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-a always,exit -F arch=b64 -S sethostname,setdomainname -k network-change', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.004861",
+        "end": "2026-11-29 18:44:26.437595",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-a always,exit -F arch=b64 -S sethostname,setdomainname -k network-change",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-a always,exit -F arch=b64 -S sethostname,setdomainname -k network-change",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:26.432734",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-a always,exit -F arch=b64 -S sethostname,setdomainname -k network-change': "
+}
+2026-11-29 18:44:29,774 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:27.186377', 'end': '2026-11-29 18:44:27.191900', 'delta': '0:00:00.005523', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k privileged-commands', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k privileged-commands', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.005523",
+        "end": "2026-11-29 18:44:27.191900",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k privileged-commands",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k privileged-commands",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:27.186377",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k privileged-commands': "
+}
+2026-11-29 18:44:29,808 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:27.950849', 'end': '2026-11-29 18:44:27.955690', 'delta': '0:00:00.004841', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-a always,exit -F arch=b32 -S adjtimex,settimeofday,clock_settime,clock_adjtime -k time-change', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-a always,exit -F arch=b32 -S adjtimex,settimeofday,clock_settime,clock_adjtime -k time-change', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.004841",
+        "end": "2026-11-29 18:44:27.955690",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-a always,exit -F arch=b32 -S adjtimex,settimeofday,clock_settime,clock_adjtime -k time-change",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-a always,exit -F arch=b32 -S adjtimex,settimeofday,clock_settime,clock_adjtime -k time-change",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:27.950849",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-a always,exit -F arch=b32 -S adjtimex,settimeofday,clock_settime,clock_adjtime -k time-change': "
+}
+2026-11-29 18:44:29,833 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:28.769108', 'end': '2026-11-29 18:44:28.774197', 'delta': '0:00:00.005089', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-a always,exit -F arch=b32 -S sethostname,setdomainname -k network-change', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-a always,exit -F arch=b32 -S sethostname,setdomainname -k network-change', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.005089",
+        "end": "2026-11-29 18:44:28.774197",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-a always,exit -F arch=b32 -S sethostname,setdomainname -k network-change",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-a always,exit -F arch=b32 -S sethostname,setdomainname -k network-change",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:28.769108",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-a always,exit -F arch=b32 -S sethostname,setdomainname -k network-change': "
+}
+2026-11-29 18:44:29,860 p=50144 u=kristine_johnson n=ansible | failed: [alma01] (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 1, 'cmd': ['auditctl', '-R', '/dev/stdin'], 'start': '2026-11-29 18:44:29.542085', 'end': '2026-11-29 18:44:29.547006', 'delta': '0:00:00.004921', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'argv': ['auditctl', '-R', '/dev/stdin'], 'stdin': '-a always,exit -F arch=b32 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k privileged-commands', '_uses_shell': False, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, '_raw_params': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': '-a always,exit -F arch=b32 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k privileged-commands', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "assertion": "item.rc == 0 or \"Rule exists\" in item.stderr",
+    "changed": false,
+    "evaluated_to": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "auditctl",
+            "-R",
+            "/dev/stdin"
+        ],
+        "delta": "0:00:00.004921",
+        "end": "2026-11-29 18:44:29.547006",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": null,
+                "_uses_shell": false,
+                "argv": [
+                    "auditctl",
+                    "-R",
+                    "/dev/stdin"
+                ],
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "expand_argument_vars": true,
+                "removes": null,
+                "stdin": "-a always,exit -F arch=b32 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k privileged-commands",
+                "stdin_add_newline": true,
+                "strip_empty_ends": true
+            }
+        },
+        "item": "-a always,exit -F arch=b32 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k privileged-commands",
+        "msg": "non-zero return code",
+        "rc": 1,
+        "start": "2026-11-29 18:44:29.542085",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "Unable to apply audit rule '-a always,exit -F arch=b32 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k privileged-commands': "
+}
+2026-11-29 18:44:29,910 p=50144 u=kristine_johnson n=ansible | PLAY RECAP ***********************************************************************************************************************************************************************
+2026-11-29 18:44:29,911 p=50144 u=kristine_johnson n=ansible | alma01                     : ok=68   changed=0    unreachable=0    failed=1    skipped=17   rescued=0    ignored=0   
